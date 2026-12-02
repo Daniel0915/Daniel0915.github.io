@@ -148,7 +148,8 @@ async function sendChat() {
     await saveMessage({ corpCode, role: "assistant", content: message, createdAt: Date.now() });
   } finally {
     sending.value = false;
-    scrollToBottom();
+    await nextTick();
+    if (chatLogEl.value) chatLogEl.value.scrollTop = 0;
   }
 }
 async function askRecorded(prompt: string) {
