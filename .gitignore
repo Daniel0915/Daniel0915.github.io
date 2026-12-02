@@ -1,0 +1,4 @@
+/demo-src/node_modules/
+/demo-src/*.tsbuildinfo
+/demo-src/vite.config.js
+/demo-src/vite.config.d.ts

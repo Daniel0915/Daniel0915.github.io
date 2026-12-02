@@ -1,0 +1,2895 @@
+[
+  {
+    "id": "ownership",
+    "label": "기업 간 관계",
+    "corpCode": "00164779",
+    "company": "SK하이닉스",
+    "question": "SK하이닉스의 지분을 가진 회사는 어디고 지분율은 얼마야?",
+    "capturedAt": "2026-12-02T13:28:05+09:00",
+    "events": [
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 1,
+          "id": 1,
+          "t_ms": 0,
+          "phase": "start",
+          "step": "request",
+          "node": "router",
+          "from": "browser",
+          "title": "요청 도착",
+          "detail": {
+            "provider": "deepseek",
+            "방식": "에이전트"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 2,
+          "id": 2,
+          "t_ms": 0,
+          "phase": "start",
+          "step": "service",
+          "node": "agentsvc",
+          "from": "router",
+          "title": "에이전트 경로",
+          "detail": {
+            "provider": "deepseek"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 3,
+          "id": 3,
+          "t_ms": 0,
+          "phase": "start",
+          "step": "guard_input",
+          "node": "guard",
+          "from": "agentsvc",
+          "title": "가드레일 · 질문 검사",
+          "detail": {},
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 4,
+          "id": 3,
+          "t_ms": 1,
+          "phase": "end",
+          "step": "guard_input",
+          "node": "guard",
+          "from": "agentsvc",
+          "title": "가드레일 · 질문 검사",
+          "detail": {
+            "판정": "통과",
+            "걸린 문구": "-",
+            "걸린 시간": "0.00초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 5,
+          "id": 4,
+          "t_ms": 38,
+          "phase": "start",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #1",
+          "detail": {
+            "메시지 수": "2"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 6,
+          "id": 4,
+          "t_ms": 1311,
+          "phase": "end",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #1",
+          "detail": {
+            "고른 도구": "query_ownership_graph",
+            "걸린 시간": "1.27초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 7,
+          "id": 5,
+          "t_ms": 1311,
+          "phase": "start",
+          "step": "tool_call",
+          "node": "t_graph",
+          "from": "executor",
+          "title": "도구 실행 · query_ownership_graph",
+          "detail": {
+            "인자": "{\"cypher\": \"MATCH (o:Company)-[r:OWNS]->(:Company {corp_code:'00164779'}) RETURN o.name AS owner, r.ratio AS ratio, r.shares AS shares, r.book_value AS book_value, r.purpose AS purpose, r.share_class AS share_class, r.as_of AS as_of, r.rcept_no AS rcept_no ORDER BY r.ratio DESC\"}"
+          },
+          "tool": "query_ownership_graph"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 8,
+          "id": 6,
+          "t_ms": 1311,
+          "phase": "start",
+          "step": "cypher",
+          "node": "neo4j",
+          "from": "t_graph",
+          "title": "Cypher 실행",
+          "detail": {
+            "Cypher": "MATCH (o:Company)-[r:OWNS]->(:Company {corp_code:'00164779'}) RETURN o.name AS owner, r.ratio AS ratio, r.shares AS shares, r.book_value AS book_value, r.purpose AS purpose, r.share_class AS share_class, r.as_of AS as_of, r.rcept_no AS rcept_no ORDER BY r.ratio DESC"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 9,
+          "id": 6,
+          "t_ms": 2341,
+          "phase": "end",
+          "step": "cypher",
+          "node": "neo4j",
+          "from": "t_graph",
+          "title": "Cypher 실행",
+          "detail": {
+            "걸린 시간": "1.03초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 10,
+          "id": 5,
+          "t_ms": 2341,
+          "phase": "end",
+          "step": "tool_call",
+          "node": "t_graph",
+          "from": "executor",
+          "title": "도구 실행 · query_ownership_graph",
+          "detail": {
+            "ok": "True",
+            "결과": "- owner=SK스퀘어, ratio=20.1, shares=146100000.0, book_value=3374726.0, purpose=경영참가, share_class=None, as_of=2025-12-31, rcept_no=20260317000830",
+            "걸린 시간": "1.03초"
+          },
+          "tool": "query_ownership_graph"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 11,
+          "id": 7,
+          "t_ms": 2341,
+          "phase": "start",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #2",
+          "detail": {
+            "메시지 수": "4"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 12,
+          "id": 7,
+          "t_ms": 4385,
+          "phase": "end",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #2",
+          "detail": {
+            "고른 도구": "dart_largest_shareholder, query_ownership_graph",
+            "걸린 시간": "2.04초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 13,
+          "id": 8,
+          "t_ms": 4385,
+          "phase": "start",
+          "step": "tool_call",
+          "node": "t_dart",
+          "from": "executor",
+          "title": "도구 실행 · dart_largest_shareholder",
+          "detail": {
+            "인자": "{\"year\": 2025, \"report\": \"annual\"}"
+          },
+          "tool": "dart_largest_shareholder"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 14,
+          "id": 9,
+          "t_ms": 4385,
+          "phase": "start",
+          "step": "mcp_start",
+          "node": "mcp_dart",
+          "from": "t_dart",
+          "title": "MCP 서버 띄우기",
+          "detail": {},
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 15,
+          "id": 9,
+          "t_ms": 6281,
+          "phase": "end",
+          "step": "mcp_start",
+          "node": "mcp_dart",
+          "from": "t_dart",
+          "title": "MCP 서버 띄우기",
+          "detail": {
+            "걸린 시간": "1.90초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 16,
+          "id": 10,
+          "t_ms": 6281,
+          "phase": "start",
+          "step": "mcp_call",
+          "node": "mcp_dart",
+          "from": "t_dart",
+          "title": "tools/call get_largest_shareholder",
+          "detail": {
+            "인자": "{'corp_code': '00164779', 'bsns_year': '2025', 'reprt_code': '11011'}"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 17,
+          "id": 10,
+          "t_ms": 6558,
+          "phase": "end",
+          "step": "mcp_call",
+          "node": "mcp_dart",
+          "from": "t_dart",
+          "title": "tools/call get_largest_shareholder",
+          "detail": {
+            "is_error": "False",
+            "걸린 시간": "0.28초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 18,
+          "id": 8,
+          "t_ms": 6559,
+          "phase": "end",
+          "step": "tool_call",
+          "node": "t_dart",
+          "from": "executor",
+          "title": "도구 실행 · dart_largest_shareholder",
+          "detail": {
+            "ok": "True",
+            "결과": "{\"rcept_no\":\"20260317000635\",\"stlm_dt\":\"2025-12-31\",\"columns\":[\"stock_knd\",\"nm\",\"relate\",\"bsis_posesn_stock_co\",\"bsis_posesn_stock_qota_rt\",\"trmend_posesn_stock_co\",\"trmend_posesn_stock_qota_rt\",\"rm\"],\"rows\":[[\"의결권 있는 주식\",\"SK스퀘어(주)\",\"최대주주\",\"146,100,000\",\"20.07\",\"146,100,000\",\"20.07\",\"-\"],[\"의결권 있는 주식",
+            "걸린 시간": "2.17초"
+          },
+          "tool": "dart_largest_shareholder"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 19,
+          "id": 11,
+          "t_ms": 6559,
+          "phase": "start",
+          "step": "tool_call",
+          "node": "t_graph",
+          "from": "executor",
+          "title": "도구 실행 · query_ownership_graph",
+          "detail": {
+            "인자": "{\"cypher\": \"MATCH (o:Company)-[r:OWNS]->(t:Company {corp_code:'00164779'}) RETURN labels(o) AS lb, o.name AS owner, r.ratio AS ratio, r.as_of AS as_of LIMIT 50\"}"
+          },
+          "tool": "query_ownership_graph"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 20,
+          "id": 12,
+          "t_ms": 6559,
+          "phase": "start",
+          "step": "cypher",
+          "node": "neo4j",
+          "from": "t_graph",
+          "title": "Cypher 실행",
+          "detail": {
+            "Cypher": "MATCH (o:Company)-[r:OWNS]->(t:Company {corp_code:'00164779'}) RETURN labels(o) AS lb, o.name AS owner, r.ratio AS ratio, r.as_of AS as_of LIMIT 50"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 21,
+          "id": 12,
+          "t_ms": 6724,
+          "phase": "end",
+          "step": "cypher",
+          "node": "neo4j",
+          "from": "t_graph",
+          "title": "Cypher 실행",
+          "detail": {
+            "걸린 시간": "0.17초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 22,
+          "id": 11,
+          "t_ms": 6724,
+          "phase": "end",
+          "step": "tool_call",
+          "node": "t_graph",
+          "from": "executor",
+          "title": "도구 실행 · query_ownership_graph",
+          "detail": {
+            "ok": "True",
+            "결과": "- lb=['Company'], owner=SK스퀘어, ratio=20.1, as_of=2025-12-31",
+            "걸린 시간": "0.17초"
+          },
+          "tool": "query_ownership_graph"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 23,
+          "id": 13,
+          "t_ms": 6724,
+          "phase": "start",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #3",
+          "detail": {
+            "메시지 수": "7"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 24,
+          "id": 13,
+          "t_ms": 8744,
+          "phase": "end",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #3",
+          "detail": {
+            "고른 도구": "search_disclosures",
+            "걸린 시간": "2.02초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 25,
+          "id": 14,
+          "t_ms": 8744,
+          "phase": "start",
+          "step": "tool_call",
+          "node": "t_search",
+          "from": "executor",
+          "title": "도구 실행 · search_disclosures",
+          "detail": {
+            "인자": "{\"query\": \"SK하이닉스 주식 대량보유 5% 이상 보유 지분 변동\", \"top_k\": 6}"
+          },
+          "tool": "search_disclosures"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 26,
+          "id": 15,
+          "t_ms": 8773,
+          "phase": "start",
+          "step": "embed",
+          "node": "ollama_embed",
+          "from": "t_search",
+          "title": "질문 임베딩",
+          "detail": {
+            "질의": "SK하이닉스 주식 대량보유 5% 이상 보유 지분 변동"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 27,
+          "id": 15,
+          "t_ms": 13738,
+          "phase": "end",
+          "step": "embed",
+          "node": "ollama_embed",
+          "from": "t_search",
+          "title": "질문 임베딩",
+          "detail": {
+            "걸린 시간": "4.96초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 28,
+          "id": 16,
+          "t_ms": 13738,
+          "phase": "start",
+          "step": "vector_search",
+          "node": "neo4j",
+          "from": "t_search",
+          "title": "벡터 검색",
+          "detail": {
+            "top_k": "6"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 29,
+          "id": 16,
+          "t_ms": 14169,
+          "phase": "end",
+          "step": "vector_search",
+          "node": "neo4j",
+          "from": "t_search",
+          "title": "벡터 검색",
+          "detail": {
+            "찾은 청크": "6",
+            "섹션": "표지 · 표지 · 표지",
+            "걸린 시간": "0.43초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 30,
+          "id": 14,
+          "t_ms": 14169,
+          "phase": "end",
+          "step": "tool_call",
+          "node": "t_search",
+          "from": "executor",
+          "title": "도구 실행 · search_disclosures",
+          "detail": {
+            "ok": "True",
+            "결과": "[1] (SK하이닉스 주식등의대량보유상황보고서(일반) > 표지) 주식등의 대량보유상황보고서(일반)\n6.1\n에스케이하이닉스(주)\n1100\n1100\n주식등의 대량보유상황보고서\n(일반서식 : 자본시장과 금융투자업에 관한 법률 제147조에 의한 보고 중 '경영권에 영향을 주기 위한 목적'의 경우)\n금융위원회 귀중 | 보고의무발생일　 : | 2026.07.30\n한국거래소 귀중 | 보고서작성기준일 : | 2026.07.30\n보고자 : | SK스퀘어(주)\n요약정보\n발행회사명 | 에스케이하이닉스(주) | 발행회사와의 관계 | 최대주주\n보고구분 |",
+            "걸린 시간": "5.43초"
+          },
+          "tool": "search_disclosures"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 31,
+          "id": 17,
+          "t_ms": 14169,
+          "phase": "start",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #4",
+          "detail": {
+            "메시지 수": "9"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 32,
+          "id": 17,
+          "t_ms": 15579,
+          "phase": "end",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #4",
+          "detail": {
+            "고른 도구": "list_recent_disclosures",
+            "걸린 시간": "1.41초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 33,
+          "id": 18,
+          "t_ms": 15579,
+          "phase": "start",
+          "step": "tool_call",
+          "node": "t_list",
+          "from": "executor",
+          "title": "도구 실행 · list_recent_disclosures",
+          "detail": {
+            "인자": "{\"since\": \"2026-07-01\", \"types\": [\"D\"], \"limit\": 20}"
+          },
+          "tool": "list_recent_disclosures"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 34,
+          "id": 19,
+          "t_ms": 15593,
+          "phase": "start",
+          "step": "cypher",
+          "node": "neo4j",
+          "from": "t_list",
+          "title": "최근 공시 조회",
+          "detail": {},
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 35,
+          "id": 19,
+          "t_ms": 15650,
+          "phase": "end",
+          "step": "cypher",
+          "node": "neo4j",
+          "from": "t_list",
+          "title": "최근 공시 조회",
+          "detail": {
+            "걸린 시간": "0.06초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 36,
+          "id": 18,
+          "t_ms": 15651,
+          "phase": "end",
+          "step": "tool_call",
+          "node": "t_list",
+          "from": "executor",
+          "title": "도구 실행 · list_recent_disclosures",
+          "detail": {
+            "ok": "True",
+            "결과": "2026-11-23 D 임원ㆍ주요주주특정증권등소유상황보고서 (20261123000192)\n2026-10-26 D 임원ㆍ주요주주특정증권등소유상황보고서 (20261026000273)\n2026-09-30 D 임원ㆍ주요주주특정증권등소유상황보고서 (20260930000861)\n2026-09-22 D 임원ㆍ주요주주특정증권등소유상황보고서 (20260922000361)\n2026-08-21 D [기재정정]임원ㆍ주요주주특정증권등소유상황보고서 (20260821000615)\n2026-08-21 D 임원ㆍ주요주주특정증권등소유상황보고서 (2026082100",
+            "걸린 시간": "0.07초"
+          },
+          "tool": "list_recent_disclosures"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 37,
+          "id": 20,
+          "t_ms": 15652,
+          "phase": "start",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #5",
+          "detail": {
+            "메시지 수": "11"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 38,
+          "id": 20,
+          "t_ms": 17335,
+          "phase": "end",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #5",
+          "detail": {
+            "고른 도구": "search_disclosures",
+            "걸린 시간": "1.68초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 39,
+          "id": 21,
+          "t_ms": 17335,
+          "phase": "start",
+          "step": "tool_call",
+          "node": "t_search",
+          "from": "executor",
+          "title": "도구 실행 · search_disclosures",
+          "detail": {
+            "인자": "{\"query\": \"국민연금공단 SK하이닉스 보유비율 변동 대량보유 보고서 2025 2026\", \"top_k\": 5}"
+          },
+          "tool": "search_disclosures"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 40,
+          "id": 22,
+          "t_ms": 17336,
+          "phase": "start",
+          "step": "embed",
+          "node": "ollama_embed",
+          "from": "t_search",
+          "title": "질문 임베딩",
+          "detail": {
+            "질의": "국민연금공단 SK하이닉스 보유비율 변동 대량보유 보고서 2025 2026"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 41,
+          "id": 22,
+          "t_ms": 17592,
+          "phase": "end",
+          "step": "embed",
+          "node": "ollama_embed",
+          "from": "t_search",
+          "title": "질문 임베딩",
+          "detail": {
+            "걸린 시간": "0.26초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 42,
+          "id": 23,
+          "t_ms": 17592,
+          "phase": "start",
+          "step": "vector_search",
+          "node": "neo4j",
+          "from": "t_search",
+          "title": "벡터 검색",
+          "detail": {
+            "top_k": "5"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 43,
+          "id": 23,
+          "t_ms": 17646,
+          "phase": "end",
+          "step": "vector_search",
+          "node": "neo4j",
+          "from": "t_search",
+          "title": "벡터 검색",
+          "detail": {
+            "찾은 청크": "5",
+            "섹션": "표지 · 표지 · 표지",
+            "걸린 시간": "0.05초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 44,
+          "id": 21,
+          "t_ms": 17646,
+          "phase": "end",
+          "step": "tool_call",
+          "node": "t_search",
+          "from": "executor",
+          "title": "도구 실행 · search_disclosures",
+          "detail": {
+            "ok": "True",
+            "결과": "[1] (SK하이닉스 주식등의대량보유상황보고서(약식) > 표지) 주식등의 대량보유상황보고서(약식)\n4.6\n에스케이하이닉스(주)\n0000\n0000\n주식등의 대량보유상황보고서\n(약식서식 : 자본시장과 금융투자업에 관한 법률 제147조에 의한 보고 중 '경영권에 영향을 주기 위한 목적'이 아닌 경우 및 보고자가 동조 제1항 후단에 따른 전문투자자인 경우)\n금융위원회 귀중 | 보고의무발생일　 : | 2024년 09월 23일\n한국거래소 귀중 | 보고서작성기준일 : | 2024년 09월 23일\n보고자 : | 국민연금공단\n요약정보\n보고특례 적용",
+            "걸린 시간": "0.31초"
+          },
+          "tool": "search_disclosures"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 45,
+          "id": 24,
+          "t_ms": 17646,
+          "phase": "start",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #6",
+          "detail": {
+            "메시지 수": "14"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 46,
+          "id": 24,
+          "t_ms": 24185,
+          "phase": "end",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #6",
+          "detail": {
+            "고른 도구": "없음 (최종 답변)",
+            "걸린 시간": "6.54초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 47,
+          "id": 25,
+          "t_ms": 24337,
+          "phase": "start",
+          "step": "guard_output",
+          "node": "guard",
+          "from": "agentsvc",
+          "title": "가드레일 · 답변 검사",
+          "detail": {},
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 48,
+          "id": 25,
+          "t_ms": 24337,
+          "phase": "end",
+          "step": "guard_output",
+          "node": "guard",
+          "from": "agentsvc",
+          "title": "가드레일 · 답변 검사",
+          "detail": {
+            "확인 필요 숫자": "2024.09, 2026.05, 2025.01",
+            "투자 안내": "-",
+            "키 가림": "-",
+            "걸린 시간": "0.00초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 49,
+          "id": 2,
+          "t_ms": 24337,
+          "phase": "end",
+          "step": "service",
+          "node": "agentsvc",
+          "from": "router",
+          "title": "에이전트 경로",
+          "detail": {
+            "도구 호출": "6",
+            "걸린 시간": "24.34초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 50,
+          "id": 26,
+          "t_ms": 24337,
+          "phase": "end",
+          "step": "response",
+          "node": "browser",
+          "from": "router",
+          "title": "응답 반환",
+          "detail": {
+            "출처": "8"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "answer",
+        "data": {
+          "answer": "## SK하이닉스 지분 보유 회사\n\n### 1. 최대주주 — SK스퀘어(주)\n- **지분율 20.01%**, 보유주식 **146,174,364주** (2026.07.30 기준, 「주식등의대량보유상황보고서(일반)」 — 직전 보고 146,309,332주/20.10%에서 소폭 감소)\n- 지분구조 그래프 기준으로도 **SK스퀘어 → SK하이닉스 20.1%(146,100,000주, 경영참가 목적)**, 기준일 2025-12-31, 출처 접수번호 **20260317000830** (SK하이닉스 사업보고서상 최대주주 지분과 일치: 146,100,000주 / 20.07%, 접수번호 20260317000635)\n- 2026-08-05 접수된 대량보유 보고서(접수번호 20260805000440)가 위 변동 보고에 해당하는 것으로 보이나, 검색 결과 본문에는 접수번호가 표시되지 않았습니다.\n\n### 2. 5% 이상 보고된 기타 주주\n| 보유자 | 지분율 | 기준일 | 비고 |\n|---|---|---|---|\n| 국민연금공단 | 7.35% (53,477,083주) | 2024-09-23 | 보유목적 단순투자→일반투자 변경 |\n| The Capital Group Companies | 6.70% (48,801,300주) | 2025-01-31 | 단순투자(이후 축소) |\n\n### 3. 참고 — 5% 미만으로 축소된 주주\n- **Capital Research and Management Company**: 2026-05-29 기준 **3.53%(25,149,374주)**. 2026-01-30 기준 5.05% → 투자자금 회수 목적 장내·장외 처분으로 5% 미만으로 감소.\n\n### 요약\nSK하이닉스의 지분을 5% 이상 보유한 곳은 현재 공시상 **SK스퀘어(20.01%, 최대주주)**가 사실상 유일하며, 국민연금공단은 2024년 9월 보고 기준 7.35%입니다. 이후 국민연금의 최신 지분율 변동 보고는 검색된 공시에서 확인되지 않아 현행 지분율은 단정할 수 없습니다.\n\n*출처: SK하이닉스 사업보고서(20260317000635), 지분구조 그래프(기준일 2025-12-31, 20260317000830), 주식등의대량보유상황보고서(SK스퀘어 2026.07.30 작성 / 국민연금공단 2024.09.23 / Capital Research 2026.05.29 / Capital Group 2025.01.31)*\n\n> 확인 필요: 근거 자료에서 바로 찾지 못한 숫자가 있습니다 (2024.09 · 2026.05 · 2025.01). 단위를 바꾸거나 계산한 값일 수 있으니 공시 원문으로 확인하세요.",
+          "sources": [
+            {
+              "corpName": "SK하이닉스",
+              "reportNm": "DART API · 최대주주 현황",
+              "rceptNo": "20260317000635",
+              "sectionTitle": null,
+              "docType": "DART_API"
+            },
+            {
+              "corpName": "SK하이닉스",
+              "reportNm": "주식등의대량보유상황보고서(일반)",
+              "rceptNo": "20260805000440",
+              "sectionTitle": "표지",
+              "docType": null
+            },
+            {
+              "corpName": "SK하이닉스",
+              "reportNm": "주식등의대량보유상황보고서(약식)",
+              "rceptNo": "20260609000049",
+              "sectionTitle": "표지",
+              "docType": null
+            },
+            {
+              "corpName": "SK하이닉스",
+              "reportNm": "주식등의대량보유상황보고서(약식)",
+              "rceptNo": "20240925000388",
+              "sectionTitle": "표지",
+              "docType": null
+            },
+            {
+              "corpName": "SK하이닉스",
+              "reportNm": "주식등의대량보유상황보고서(약식)",
+              "rceptNo": "20260209000019",
+              "sectionTitle": "표지",
+              "docType": null
+            },
+            {
+              "corpName": "SK하이닉스",
+              "reportNm": "주식등의대량보유상황보고서(약식)",
+              "rceptNo": "20250211000533",
+              "sectionTitle": "표지",
+              "docType": null
+            },
+            {
+              "corpName": "SK하이닉스",
+              "reportNm": "주식등의대량보유상황보고서(약식)",
+              "rceptNo": "20250708000256",
+              "sectionTitle": "표지",
+              "docType": null
+            },
+            {
+              "corpName": "SK하이닉스",
+              "reportNm": "주식등의대량보유상황보고서(약식)",
+              "rceptNo": "20241216000307",
+              "sectionTitle": "표지",
+              "docType": null
+            }
+          ],
+          "toolCalls": [
+            {
+              "name": "query_ownership_graph",
+              "arguments": {
+                "cypher": "MATCH (o:Company)-[r:OWNS]->(:Company {corp_code:'00164779'}) RETURN o.name AS owner, r.ratio AS ratio, r.shares AS shares, r.book_value AS book_value, r.purpose AS purpose, r.share_class AS share_class, r.as_of AS as_of, r.rcept_no AS rcept_no ORDER BY r.ratio DESC"
+              },
+              "ok": true,
+              "summary": "- owner=SK스퀘어, ratio=20.1, shares=146100000.0, book_value=3374726.0, purpose=경영참가, share_class=None, as_of=2025-12-31, rcept_no=20260317000830"
+            },
+            {
+              "name": "dart_largest_shareholder",
+              "arguments": {
+                "year": 2025,
+                "report": "annual"
+              },
+              "ok": true,
+              "summary": "{\"rcept_no\":\"20260317000635\",\"stlm_dt\":\"2025-12-31\",\"columns\":[\"stock_knd\",\"nm\",\"relate\",\"bsis_posesn_stock_co\",\"bsis_posesn_stock_qota_rt\",\"trmend_posesn_stock_co\",\"trmend_posesn_stock_qota_rt\",\"rm\"]"
+            },
+            {
+              "name": "query_ownership_graph",
+              "arguments": {
+                "cypher": "MATCH (o:Company)-[r:OWNS]->(t:Company {corp_code:'00164779'}) RETURN labels(o) AS lb, o.name AS owner, r.ratio AS ratio, r.as_of AS as_of LIMIT 50"
+              },
+              "ok": true,
+              "summary": "- lb=['Company'], owner=SK스퀘어, ratio=20.1, as_of=2025-12-31"
+            },
+            {
+              "name": "search_disclosures",
+              "arguments": {
+                "query": "SK하이닉스 주식 대량보유 5% 이상 보유 지분 변동",
+                "top_k": 6
+              },
+              "ok": true,
+              "summary": "[1] (SK하이닉스 주식등의대량보유상황보고서(일반) > 표지) 주식등의 대량보유상황보고서(일반)\n6.1\n에스케이하이닉스(주)\n1100\n1100\n주식등의 대량보유상황보고서\n(일반서식 : 자본시장과 금융투자업에 관한 법률 제147조에 의한 보고 중 '경영권에 영향을 주기 위한 목적'의 경우)\n금융위원회 귀중 | 보고의무발생일　 : | 2026.07.30\n한국"
+            },
+            {
+              "name": "list_recent_disclosures",
+              "arguments": {
+                "since": "2026-07-01",
+                "types": [
+                  "D"
+                ],
+                "limit": 20
+              },
+              "ok": true,
+              "summary": "2026-11-23 D 임원ㆍ주요주주특정증권등소유상황보고서 (20261123000192)\n2026-10-26 D 임원ㆍ주요주주특정증권등소유상황보고서 (20261026000273)\n2026-09-30 D 임원ㆍ주요주주특정증권등소유상황보고서 (20260930000861)\n2026-09-22 D 임원ㆍ주요주주특정증권등소유상황보고서 (20260922000361)\n"
+            },
+            {
+              "name": "search_disclosures",
+              "arguments": {
+                "query": "국민연금공단 SK하이닉스 보유비율 변동 대량보유 보고서 2025 2026",
+                "top_k": 5
+              },
+              "ok": true,
+              "summary": "[1] (SK하이닉스 주식등의대량보유상황보고서(약식) > 표지) 주식등의 대량보유상황보고서(약식)\n4.6\n에스케이하이닉스(주)\n0000\n0000\n주식등의 대량보유상황보고서\n(약식서식 : 자본시장과 금융투자업에 관한 법률 제147조에 의한 보고 중 '경영권에 영향을 주기 위한 목적'이 아닌 경우 및 보고자가 동조 제1항 후단에 따른 전문투자자인 경우)\n금융위"
+            }
+          ]
+        }
+      }
+    ],
+    "meta": {
+      "provider": "deepseek",
+      "agent": true,
+      "topK": 6,
+      "sourceCommit": "3fb7442"
+    }
+  },
+  {
+    "id": "tool-calling",
+    "label": "Tool Calling",
+    "corpCode": "00164742",
+    "company": "현대자동차",
+    "question": "2024년과 2025년 현대자동차 연결 영업이익을 재무 조회로 확인한 뒤, 계산기 도구로 2025년 영업이익의 전년 대비 증감률을 계산해 줘.",
+    "capturedAt": "2026-12-02T13:27:46+09:00",
+    "events": [
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 1,
+          "id": 1,
+          "t_ms": 0,
+          "phase": "start",
+          "step": "request",
+          "node": "router",
+          "from": "browser",
+          "title": "요청 도착",
+          "detail": {
+            "provider": "deepseek",
+            "방식": "에이전트"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 2,
+          "id": 2,
+          "t_ms": 11,
+          "phase": "start",
+          "step": "service",
+          "node": "agentsvc",
+          "from": "router",
+          "title": "에이전트 경로",
+          "detail": {
+            "provider": "deepseek"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 3,
+          "id": 3,
+          "t_ms": 11,
+          "phase": "start",
+          "step": "guard_input",
+          "node": "guard",
+          "from": "agentsvc",
+          "title": "가드레일 · 질문 검사",
+          "detail": {},
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 4,
+          "id": 3,
+          "t_ms": 14,
+          "phase": "end",
+          "step": "guard_input",
+          "node": "guard",
+          "from": "agentsvc",
+          "title": "가드레일 · 질문 검사",
+          "detail": {
+            "판정": "통과",
+            "걸린 문구": "-",
+            "걸린 시간": "0.00초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 5,
+          "id": 4,
+          "t_ms": 115,
+          "phase": "start",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #1",
+          "detail": {
+            "메시지 수": "2"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 6,
+          "id": 4,
+          "t_ms": 1237,
+          "phase": "end",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #1",
+          "detail": {
+            "고른 도구": "get_financials, get_financials",
+            "걸린 시간": "1.12초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 7,
+          "id": 5,
+          "t_ms": 1237,
+          "phase": "start",
+          "step": "tool_call",
+          "node": "t_fin",
+          "from": "executor",
+          "title": "도구 실행 · get_financials",
+          "detail": {
+            "인자": "{\"year\": 2024, \"report\": \"annual\"}"
+          },
+          "tool": "get_financials"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 8,
+          "id": 6,
+          "t_ms": 1237,
+          "phase": "start",
+          "step": "external_call",
+          "node": "dartapi",
+          "from": "t_fin",
+          "title": "DART 주요계정 조회",
+          "detail": {
+            "사업연도": "2024"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 9,
+          "id": 6,
+          "t_ms": 1363,
+          "phase": "end",
+          "step": "external_call",
+          "node": "dartapi",
+          "from": "t_fin",
+          "title": "DART 주요계정 조회",
+          "detail": {
+            "걸린 시간": "0.13초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 10,
+          "id": 5,
+          "t_ms": 1364,
+          "phase": "end",
+          "step": "tool_call",
+          "node": "t_fin",
+          "from": "executor",
+          "title": "도구 실행 · get_financials",
+          "detail": {
+            "ok": "True",
+            "결과": "2024년 annual 연결 주요계정 (당기 (전기), 단위 원)\n유동자산: 115,764,287,000,000 (101,724,717,000,000)\n비유동자산: 224,034,142,000,000 (180,738,638,000,000)\n자산총계: 339,798,429,000,000 (282,463,355,000,000)\n유동부채: 79,509,643,000,000 (73,362,103,000,000)\n비유동부채: 140,012,853,000,000 (107,291,812,000,000)\n부채총계: 219,522,496,000,0",
+            "걸린 시간": "0.13초"
+          },
+          "tool": "get_financials"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 11,
+          "id": 7,
+          "t_ms": 1364,
+          "phase": "start",
+          "step": "tool_call",
+          "node": "t_fin",
+          "from": "executor",
+          "title": "도구 실행 · get_financials",
+          "detail": {
+            "인자": "{\"year\": 2025, \"report\": \"annual\"}"
+          },
+          "tool": "get_financials"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 12,
+          "id": 8,
+          "t_ms": 1364,
+          "phase": "start",
+          "step": "external_call",
+          "node": "dartapi",
+          "from": "t_fin",
+          "title": "DART 주요계정 조회",
+          "detail": {
+            "사업연도": "2025"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 13,
+          "id": 8,
+          "t_ms": 1399,
+          "phase": "end",
+          "step": "external_call",
+          "node": "dartapi",
+          "from": "t_fin",
+          "title": "DART 주요계정 조회",
+          "detail": {
+            "걸린 시간": "0.03초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 14,
+          "id": 7,
+          "t_ms": 1399,
+          "phase": "end",
+          "step": "tool_call",
+          "node": "t_fin",
+          "from": "executor",
+          "title": "도구 실행 · get_financials",
+          "detail": {
+            "ok": "True",
+            "결과": "2025년 annual 연결 주요계정 (당기 (전기), 단위 원)\n유동자산: 120,777,363,000,000 (115,764,287,000,000)\n비유동자산: 248,067,486,000,000 (224,034,142,000,000)\n자산총계: 368,844,849,000,000 (339,798,429,000,000)\n유동부채: 88,579,290,000,000 (79,509,643,000,000)\n비유동부채: 152,617,322,000,000 (140,012,853,000,000)\n부채총계: 241,196,612,000,0",
+            "걸린 시간": "0.04초"
+          },
+          "tool": "get_financials"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 15,
+          "id": 9,
+          "t_ms": 1399,
+          "phase": "start",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #2",
+          "detail": {
+            "메시지 수": "5"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 16,
+          "id": 9,
+          "t_ms": 1992,
+          "phase": "end",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #2",
+          "detail": {
+            "고른 도구": "calculate",
+            "걸린 시간": "0.59초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 17,
+          "id": 10,
+          "t_ms": 1992,
+          "phase": "start",
+          "step": "tool_call",
+          "node": "t_web",
+          "from": "executor",
+          "title": "도구 실행 · calculate",
+          "detail": {
+            "인자": "{\"expression\": \"(11,467,851,000,000 - 14,239,592,000,000) / 14,239,592,000,000 * 100\"}"
+          },
+          "tool": "calculate"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 18,
+          "id": 10,
+          "t_ms": 1994,
+          "phase": "end",
+          "step": "tool_call",
+          "node": "t_web",
+          "from": "executor",
+          "title": "도구 실행 · calculate",
+          "detail": {
+            "ok": "False",
+            "결과": "계산 오류: 허용되지 않는 수식입니다 (숫자와 + - * / 괄호만 사용)",
+            "걸린 시간": "0.00초"
+          },
+          "tool": "calculate"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 19,
+          "id": 11,
+          "t_ms": 1994,
+          "phase": "start",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #3",
+          "detail": {
+            "메시지 수": "7"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 20,
+          "id": 11,
+          "t_ms": 2772,
+          "phase": "end",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #3",
+          "detail": {
+            "고른 도구": "calculate",
+            "걸린 시간": "0.78초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 21,
+          "id": 12,
+          "t_ms": 2772,
+          "phase": "start",
+          "step": "tool_call",
+          "node": "t_web",
+          "from": "executor",
+          "title": "도구 실행 · calculate",
+          "detail": {
+            "인자": "{\"expression\": \"(11467851000000 - 14239592000000) / 14239592000000 * 100\"}"
+          },
+          "tool": "calculate"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 22,
+          "id": 12,
+          "t_ms": 2772,
+          "phase": "end",
+          "step": "tool_call",
+          "node": "t_web",
+          "from": "executor",
+          "title": "도구 실행 · calculate",
+          "detail": {
+            "ok": "True",
+            "결과": "-19.465031",
+            "걸린 시간": "0.00초"
+          },
+          "tool": "calculate"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 23,
+          "id": 13,
+          "t_ms": 2772,
+          "phase": "start",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #4",
+          "detail": {
+            "메시지 수": "9"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 24,
+          "id": 13,
+          "t_ms": 5338,
+          "phase": "end",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #4",
+          "detail": {
+            "고른 도구": "없음 (최종 답변)",
+            "걸린 시간": "2.57초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 25,
+          "id": 14,
+          "t_ms": 5341,
+          "phase": "start",
+          "step": "guard_output",
+          "node": "guard",
+          "from": "agentsvc",
+          "title": "가드레일 · 답변 검사",
+          "detail": {},
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 26,
+          "id": 14,
+          "t_ms": 5343,
+          "phase": "end",
+          "step": "guard_output",
+          "node": "guard",
+          "from": "agentsvc",
+          "title": "가드레일 · 답변 검사",
+          "detail": {
+            "확인 필요 숫자": "2544, 2312, 6.3, 4679, 2396",
+            "투자 안내": "-",
+            "키 가림": "-",
+            "걸린 시간": "0.00초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 27,
+          "id": 2,
+          "t_ms": 5343,
+          "phase": "end",
+          "step": "service",
+          "node": "agentsvc",
+          "from": "router",
+          "title": "에이전트 경로",
+          "detail": {
+            "도구 호출": "4",
+            "걸린 시간": "5.33초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 28,
+          "id": 15,
+          "t_ms": 5343,
+          "phase": "end",
+          "step": "response",
+          "node": "browser",
+          "from": "router",
+          "title": "응답 반환",
+          "detail": {
+            "출처": "0"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "answer",
+        "data": {
+          "answer": "## 현대자동차 연결 영업이익 및 증감률 (2025 vs 2024)\n\n| 구분 | 2025년 | 2024년 | 증감률 |\n|---|---|---|---|\n| 매출액 | 186조 2,544억원 | 175조 2,312억원 | +6.3% |\n| **영업이익** | **11조 4,679억원** | **14조 2,396억원** | **▼ 19.47%** |\n| 당기순이익 | 10조 3,648억원 | 13조 2,299억원 | ▼ 21.6% |\n\n**계산식** (계산기 도구 사용):\n(11,467,851,000,000 − 14,239,592,000,000) ÷ 14,239,592,000,000 × 100 = **−19.465%**\n\n즉 2025년 연결 영업이익은 11조 4,679억원으로, 2024년 14조 2,396억원 대비 약 **19.5% 감소**했습니다(감소액 약 2조 7,717억원). 같은 기간 매출액은 6.3% 증가했으나 영업이익은 줄어 수익성이 둔화되었습니다.\n\n**근거**\n- 2024년 사업연도 연결 주요계정(영업이익 14,239,592백만원) — DART 정기보고서 주요계정 조회\n- 2025년 사업연도 연결 주요계정(영업이익 11,467,851백만원) — DART 정기보고서 주요계정 조회\n\n참고로 위 수치는 DART 주요계정(연결) 기준이며, 단위는 원입니다. 당기순이익 증감률은 표에만 참고로 표기했고 요청하신 계산은 영업이익 기준으로 수행했습니다.\n\n> 확인 필요: 근거 자료에서 바로 찾지 못한 숫자가 있습니다 (2544 · 2312 · 6.3 · 4679 · 2396). 단위를 바꾸거나 계산한 값일 수 있으니 공시 원문으로 확인하세요.",
+          "sources": [],
+          "toolCalls": [
+            {
+              "name": "get_financials",
+              "arguments": {
+                "year": 2024,
+                "report": "annual"
+              },
+              "ok": true,
+              "summary": "2024년 annual 연결 주요계정 (당기 (전기), 단위 원)\n유동자산: 115,764,287,000,000 (101,724,717,000,000)\n비유동자산: 224,034,142,000,000 (180,738,638,000,000)\n자산총계: 339,798,429,000,000 (282,463,355,000,000)\n유동부채: 79,509,643,0"
+            },
+            {
+              "name": "get_financials",
+              "arguments": {
+                "year": 2025,
+                "report": "annual"
+              },
+              "ok": true,
+              "summary": "2025년 annual 연결 주요계정 (당기 (전기), 단위 원)\n유동자산: 120,777,363,000,000 (115,764,287,000,000)\n비유동자산: 248,067,486,000,000 (224,034,142,000,000)\n자산총계: 368,844,849,000,000 (339,798,429,000,000)\n유동부채: 88,579,290,0"
+            },
+            {
+              "name": "calculate",
+              "arguments": {
+                "expression": "(11,467,851,000,000 - 14,239,592,000,000) / 14,239,592,000,000 * 100"
+              },
+              "ok": false,
+              "summary": "계산 오류: 허용되지 않는 수식입니다 (숫자와 + - * / 괄호만 사용)"
+            },
+            {
+              "name": "calculate",
+              "arguments": {
+                "expression": "(11467851000000 - 14239592000000) / 14239592000000 * 100"
+              },
+              "ok": true,
+              "summary": "-19.465031"
+            }
+          ]
+        }
+      }
+    ],
+    "meta": {
+      "provider": "deepseek",
+      "agent": true,
+      "topK": 6,
+      "sourceCommit": "3fb7442"
+    }
+  },
+  {
+    "id": "mcp",
+    "label": "MCP",
+    "corpCode": "00126380",
+    "company": "삼성전자",
+    "question": "2026년 11월 20일 종가와 2025년 보통주 주당 현금배당금은 각각 얼마야?",
+    "capturedAt": "2026-12-02T13:28:01+09:00",
+    "events": [
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 1,
+          "id": 1,
+          "t_ms": 0,
+          "phase": "start",
+          "step": "request",
+          "node": "router",
+          "from": "browser",
+          "title": "요청 도착",
+          "detail": {
+            "provider": "deepseek",
+            "방식": "에이전트"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 2,
+          "id": 2,
+          "t_ms": 0,
+          "phase": "start",
+          "step": "service",
+          "node": "agentsvc",
+          "from": "router",
+          "title": "에이전트 경로",
+          "detail": {
+            "provider": "deepseek"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 3,
+          "id": 3,
+          "t_ms": 0,
+          "phase": "start",
+          "step": "guard_input",
+          "node": "guard",
+          "from": "agentsvc",
+          "title": "가드레일 · 질문 검사",
+          "detail": {},
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 4,
+          "id": 3,
+          "t_ms": 0,
+          "phase": "end",
+          "step": "guard_input",
+          "node": "guard",
+          "from": "agentsvc",
+          "title": "가드레일 · 질문 검사",
+          "detail": {
+            "판정": "통과",
+            "걸린 문구": "-",
+            "걸린 시간": "0.00초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 5,
+          "id": 4,
+          "t_ms": 70,
+          "phase": "start",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #1",
+          "detail": {
+            "메시지 수": "2"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 6,
+          "id": 4,
+          "t_ms": 1207,
+          "phase": "end",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #1",
+          "detail": {
+            "고른 도구": "krx_stock_price, dart_dividend",
+            "걸린 시간": "1.14초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 7,
+          "id": 5,
+          "t_ms": 1208,
+          "phase": "start",
+          "step": "tool_call",
+          "node": "t_krx",
+          "from": "executor",
+          "title": "도구 실행 · krx_stock_price",
+          "detail": {
+            "인자": "{\"start_date\": \"2026-11-20\", \"end_date\": \"2026-11-20\"}"
+          },
+          "tool": "krx_stock_price"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 8,
+          "id": 6,
+          "t_ms": 1208,
+          "phase": "start",
+          "step": "mcp_start",
+          "node": "mcp_krx",
+          "from": "t_krx",
+          "title": "MCP 서버 띄우기",
+          "detail": {},
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 9,
+          "id": 6,
+          "t_ms": 17631,
+          "phase": "end",
+          "step": "mcp_start",
+          "node": "mcp_krx",
+          "from": "t_krx",
+          "title": "MCP 서버 띄우기",
+          "detail": {
+            "걸린 시간": "16.42초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 10,
+          "id": 7,
+          "t_ms": 17631,
+          "phase": "start",
+          "step": "mcp_call",
+          "node": "mcp_krx",
+          "from": "t_krx",
+          "title": "tools/call get_stock_ohlcv",
+          "detail": {
+            "인자": "{'ticker': '005930', 'start_date': '20261120', 'end_date': '20261120'}"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 11,
+          "id": 7,
+          "t_ms": 17713,
+          "phase": "end",
+          "step": "mcp_call",
+          "node": "mcp_krx",
+          "from": "t_krx",
+          "title": "tools/call get_stock_ohlcv",
+          "detail": {
+            "is_error": "False",
+            "걸린 시간": "0.08초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 12,
+          "id": 5,
+          "t_ms": 17714,
+          "phase": "end",
+          "step": "tool_call",
+          "node": "t_krx",
+          "from": "executor",
+          "title": "도구 실행 · krx_stock_price",
+          "detail": {
+            "ok": "True",
+            "결과": "{\"ticker\":\"005930\",\"start_date\":\"20261120\",\"end_date\":\"20261120\",\"adjusted\":true,\"row_count\":1,\"columns\":[\"날짜\",\"시가\",\"고가\",\"저가\",\"종가\",\"거래량\",\"등락률\"],\"rows\":[[\"2026-11-20T00:00:00\",188100,189300,180100,180900,17713847,-8.358662613981762]]}",
+            "걸린 시간": "16.51초"
+          },
+          "tool": "krx_stock_price"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 13,
+          "id": 8,
+          "t_ms": 17714,
+          "phase": "start",
+          "step": "tool_call",
+          "node": "t_dart",
+          "from": "executor",
+          "title": "도구 실행 · dart_dividend",
+          "detail": {
+            "인자": "{\"year\": 2025, \"report\": \"annual\"}"
+          },
+          "tool": "dart_dividend"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 14,
+          "id": 9,
+          "t_ms": 17714,
+          "phase": "start",
+          "step": "mcp_start",
+          "node": "mcp_dart",
+          "from": "t_dart",
+          "title": "MCP 서버 띄우기",
+          "detail": {},
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 15,
+          "id": 9,
+          "t_ms": 18239,
+          "phase": "end",
+          "step": "mcp_start",
+          "node": "mcp_dart",
+          "from": "t_dart",
+          "title": "MCP 서버 띄우기",
+          "detail": {
+            "걸린 시간": "0.53초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 16,
+          "id": 10,
+          "t_ms": 18239,
+          "phase": "start",
+          "step": "mcp_call",
+          "node": "mcp_dart",
+          "from": "t_dart",
+          "title": "tools/call get_dividend_info",
+          "detail": {
+            "인자": "{'corp_code': '00126380', 'bsns_year': '2025', 'reprt_code': '11011'}"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 17,
+          "id": 10,
+          "t_ms": 18371,
+          "phase": "end",
+          "step": "mcp_call",
+          "node": "mcp_dart",
+          "from": "t_dart",
+          "title": "tools/call get_dividend_info",
+          "detail": {
+            "is_error": "False",
+            "걸린 시간": "0.13초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 18,
+          "id": 8,
+          "t_ms": 18371,
+          "phase": "end",
+          "step": "tool_call",
+          "node": "t_dart",
+          "from": "executor",
+          "title": "도구 실행 · dart_dividend",
+          "detail": {
+            "ok": "True",
+            "결과": "{\"rcept_no\":\"20260310002820\",\"stlm_dt\":\"2025-12-31\",\"columns\":[\"se\",\"stock_knd\",\"thstrm\",\"frmtrm\",\"lwfr\"],\"rows\":[[\"주당액면가액(원)\",\"-\",\"100\",\"100\",\"100\"],[\"(연결)당기순이익(백만원)\",\"-\",\"44,260,956\",\"33,621,363\",\"14,473,401\"],[\"(별도)당기순이익(백만원)\",\"-\",\"33,686,601\",\"23,582,565\",\"25,397,099\"],[\"(연결)주당순이익(원)\",\"-\",\"6,605",
+            "걸린 시간": "0.66초"
+          },
+          "tool": "dart_dividend"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 19,
+          "id": 11,
+          "t_ms": 18371,
+          "phase": "start",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #2",
+          "detail": {
+            "메시지 수": "5"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 20,
+          "id": 11,
+          "t_ms": 19908,
+          "phase": "end",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #2",
+          "detail": {
+            "고른 도구": "없음 (최종 답변)",
+            "걸린 시간": "1.54초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 21,
+          "id": 12,
+          "t_ms": 20268,
+          "phase": "start",
+          "step": "guard_output",
+          "node": "guard",
+          "from": "agentsvc",
+          "title": "가드레일 · 답변 검사",
+          "detail": {},
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 22,
+          "id": 12,
+          "t_ms": 20270,
+          "phase": "end",
+          "step": "guard_output",
+          "node": "guard",
+          "from": "agentsvc",
+          "title": "가드레일 · 답변 검사",
+          "detail": {
+            "확인 필요 숫자": "없음",
+            "투자 안내": "-",
+            "키 가림": "-",
+            "걸린 시간": "0.00초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 23,
+          "id": 2,
+          "t_ms": 20270,
+          "phase": "end",
+          "step": "service",
+          "node": "agentsvc",
+          "from": "router",
+          "title": "에이전트 경로",
+          "detail": {
+            "도구 호출": "2",
+            "걸린 시간": "20.27초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 24,
+          "id": 13,
+          "t_ms": 20270,
+          "phase": "end",
+          "step": "response",
+          "node": "browser",
+          "from": "router",
+          "title": "응답 반환",
+          "detail": {
+            "출처": "2"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "answer",
+        "data": {
+          "answer": "**조회 결과 (삼성전자, 종목코드 005930)**\n\n| 항목 | 값 | 비고 |\n|---|---|---|\n| 2026-11-20 종가 | **180,900원** | 시가 188,100 / 고가 189,300 / 저가 180,100원, 거래량 17,713,847주, 등락률 -8.36% (수정주가 기준) |\n| 2025년 보통주 주당 현금배당금 | **1,668원** | 우선주는 1,669원 |\n\n**출처**\n- 주가: KRX 일별 주가 데이터(005930, 2026-11-20)\n- 배당: 2025 사업보고서 배당에 관한 사항 (접수번호 20260310002820, 결산기준일 2025-12-31)\n\n참고로 같은 보고서 기준 2025년 현금배당수익률은 보통주 1.50%, 현금배당성향(연결) 25.10%입니다.",
+          "sources": [
+            {
+              "corpName": null,
+              "reportNm": "KRX 시세 (pykrx) 2026-11-20~2026-11-20",
+              "rceptNo": null,
+              "sectionTitle": null,
+              "docType": "KRX"
+            },
+            {
+              "corpName": "삼성전자",
+              "reportNm": "DART API · 배당",
+              "rceptNo": "20260310002820",
+              "sectionTitle": null,
+              "docType": "DART_API"
+            }
+          ],
+          "toolCalls": [
+            {
+              "name": "krx_stock_price",
+              "arguments": {
+                "start_date": "2026-11-20",
+                "end_date": "2026-11-20"
+              },
+              "ok": true,
+              "summary": "{\"ticker\":\"005930\",\"start_date\":\"20261120\",\"end_date\":\"20261120\",\"adjusted\":true,\"row_count\":1,\"columns\":[\"날짜\",\"시가\",\"고가\",\"저가\",\"종가\",\"거래량\",\"등락률\"],\"rows\":[[\"2026-11-20T00:00:00\",188100,189300,180100,1809"
+            },
+            {
+              "name": "dart_dividend",
+              "arguments": {
+                "year": 2025,
+                "report": "annual"
+              },
+              "ok": true,
+              "summary": "{\"rcept_no\":\"20260310002820\",\"stlm_dt\":\"2025-12-31\",\"columns\":[\"se\",\"stock_knd\",\"thstrm\",\"frmtrm\",\"lwfr\"],\"rows\":[[\"주당액면가액(원)\",\"-\",\"100\",\"100\",\"100\"],[\"(연결)당기순이익(백만원)\",\"-\",\"44,260,956\",\"33,621,363\",\"1"
+            }
+          ]
+        }
+      }
+    ],
+    "meta": {
+      "provider": "deepseek",
+      "agent": true,
+      "topK": 6,
+      "sourceCommit": "3fb7442"
+    }
+  },
+  {
+    "id": "eval",
+    "label": "Eval",
+    "corpCode": "00126380",
+    "company": "삼성전자",
+    "question": "삼성전자가 경영참여 목적으로 출자한 회사는 몇 개야?",
+    "capturedAt": "2026-12-02T13:27:58+09:00",
+    "events": [
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 1,
+          "id": 1,
+          "t_ms": 0,
+          "phase": "start",
+          "step": "request",
+          "node": "router",
+          "from": "browser",
+          "title": "요청 도착",
+          "detail": {
+            "provider": "deepseek",
+            "방식": "에이전트"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 2,
+          "id": 2,
+          "t_ms": 0,
+          "phase": "start",
+          "step": "service",
+          "node": "agentsvc",
+          "from": "router",
+          "title": "에이전트 경로",
+          "detail": {
+            "provider": "deepseek"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 3,
+          "id": 3,
+          "t_ms": 0,
+          "phase": "start",
+          "step": "guard_input",
+          "node": "guard",
+          "from": "agentsvc",
+          "title": "가드레일 · 질문 검사",
+          "detail": {},
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 4,
+          "id": 3,
+          "t_ms": 0,
+          "phase": "end",
+          "step": "guard_input",
+          "node": "guard",
+          "from": "agentsvc",
+          "title": "가드레일 · 질문 검사",
+          "detail": {
+            "판정": "통과",
+            "걸린 문구": "-",
+            "걸린 시간": "0.00초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 5,
+          "id": 4,
+          "t_ms": 21,
+          "phase": "start",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #1",
+          "detail": {
+            "메시지 수": "2"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 6,
+          "id": 4,
+          "t_ms": 1395,
+          "phase": "end",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #1",
+          "detail": {
+            "고른 도구": "query_ownership_graph",
+            "걸린 시간": "1.37초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 7,
+          "id": 5,
+          "t_ms": 1395,
+          "phase": "start",
+          "step": "tool_call",
+          "node": "t_graph",
+          "from": "executor",
+          "title": "도구 실행 · query_ownership_graph",
+          "detail": {
+            "인자": "{\"cypher\": \"MATCH (s:Company {corp_code:'00126380'})-[r:OWNS]->(c:Company) WHERE r.purpose CONTAINS '경영참여' RETURN c.name, r.ratio, r.purpose, r.as_of, r.rcept_no ORDER BY r.ratio DESC\"}"
+          },
+          "tool": "query_ownership_graph"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 8,
+          "id": 6,
+          "t_ms": 1395,
+          "phase": "start",
+          "step": "cypher",
+          "node": "neo4j",
+          "from": "t_graph",
+          "title": "Cypher 실행",
+          "detail": {
+            "Cypher": "MATCH (s:Company {corp_code:'00126380'})-[r:OWNS]->(c:Company) WHERE r.purpose CONTAINS '경영참여' RETURN c.name, r.ratio, r.purpose, r.as_of, r.rcept_no ORDER BY r.ratio DESC"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 9,
+          "id": 6,
+          "t_ms": 1565,
+          "phase": "end",
+          "step": "cypher",
+          "node": "neo4j",
+          "from": "t_graph",
+          "title": "Cypher 실행",
+          "detail": {
+            "걸린 시간": "0.17초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 10,
+          "id": 5,
+          "t_ms": 1565,
+          "phase": "end",
+          "step": "tool_call",
+          "node": "t_graph",
+          "from": "executor",
+          "title": "도구 실행 · query_ownership_graph",
+          "detail": {
+            "ok": "True",
+            "결과": "- c.name=SIEL, r.ratio=100.0, r.purpose=경영참여, r.as_of=2025-12-31, r.rcept_no=20260310002820\n- c.name=SEPOL, r.ratio=100.0, r.purpose=경영참여, r.as_of=2025-12-31, r.rcept_no=20260310002820\n- c.name=SGE, r.ratio=100.0, r.purpose=경영참여, r.as_of=2025-12-31, r.rcept_no=20260310002820\n- c.name=SJC, r.ratio=10",
+            "걸린 시간": "0.17초"
+          },
+          "tool": "query_ownership_graph"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 11,
+          "id": 7,
+          "t_ms": 1565,
+          "phase": "start",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #2",
+          "detail": {
+            "메시지 수": "4"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 12,
+          "id": 7,
+          "t_ms": 2642,
+          "phase": "end",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #2",
+          "detail": {
+            "고른 도구": "query_ownership_graph",
+            "걸린 시간": "1.08초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 13,
+          "id": 8,
+          "t_ms": 2642,
+          "phase": "start",
+          "step": "tool_call",
+          "node": "t_graph",
+          "from": "executor",
+          "title": "도구 실행 · query_ownership_graph",
+          "detail": {
+            "인자": "{\"cypher\": \"MATCH (s:Company {corp_code:'00126380'})-[r:OWNS]->(c:Company) WHERE r.purpose CONTAINS '경영참여' RETURN count(c) AS cnt, count(DISTINCT c.name) AS distinct_cnt, r.as_of, r.rcept_no\"}"
+          },
+          "tool": "query_ownership_graph"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 14,
+          "id": 9,
+          "t_ms": 2643,
+          "phase": "start",
+          "step": "cypher",
+          "node": "neo4j",
+          "from": "t_graph",
+          "title": "Cypher 실행",
+          "detail": {
+            "Cypher": "MATCH (s:Company {corp_code:'00126380'})-[r:OWNS]->(c:Company) WHERE r.purpose CONTAINS '경영참여' RETURN count(c) AS cnt, count(DISTINCT c.name) AS distinct_cnt, r.as_of, r.rcept_no"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 15,
+          "id": 9,
+          "t_ms": 2741,
+          "phase": "end",
+          "step": "cypher",
+          "node": "neo4j",
+          "from": "t_graph",
+          "title": "Cypher 실행",
+          "detail": {
+            "걸린 시간": "0.10초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 16,
+          "id": 8,
+          "t_ms": 2741,
+          "phase": "end",
+          "step": "tool_call",
+          "node": "t_graph",
+          "from": "executor",
+          "title": "도구 실행 · query_ownership_graph",
+          "detail": {
+            "ok": "True",
+            "결과": "- cnt=102, distinct_cnt=102, r.as_of=2025-12-31, r.rcept_no=20260310002820",
+            "걸린 시간": "0.10초"
+          },
+          "tool": "query_ownership_graph"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 17,
+          "id": 10,
+          "t_ms": 2741,
+          "phase": "start",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #3",
+          "detail": {
+            "메시지 수": "6"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 18,
+          "id": 10,
+          "t_ms": 3850,
+          "phase": "end",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #3",
+          "detail": {
+            "고른 도구": "query_ownership_graph",
+            "걸린 시간": "1.11초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 19,
+          "id": 11,
+          "t_ms": 3850,
+          "phase": "start",
+          "step": "tool_call",
+          "node": "t_graph",
+          "from": "executor",
+          "title": "도구 실행 · query_ownership_graph",
+          "detail": {
+            "인자": "{\"cypher\": \"MATCH (s:Company {corp_code:'00126380'})-[r:OWNS]->(c:Company) RETURN r.purpose AS purpose, count(*) AS n ORDER BY n DESC\"}"
+          },
+          "tool": "query_ownership_graph"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 20,
+          "id": 12,
+          "t_ms": 3850,
+          "phase": "start",
+          "step": "cypher",
+          "node": "neo4j",
+          "from": "t_graph",
+          "title": "Cypher 실행",
+          "detail": {
+            "Cypher": "MATCH (s:Company {corp_code:'00126380'})-[r:OWNS]->(c:Company) RETURN r.purpose AS purpose, count(*) AS n ORDER BY n DESC"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 21,
+          "id": 12,
+          "t_ms": 3927,
+          "phase": "end",
+          "step": "cypher",
+          "node": "neo4j",
+          "from": "t_graph",
+          "title": "Cypher 실행",
+          "detail": {
+            "걸린 시간": "0.08초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 22,
+          "id": 11,
+          "t_ms": 3927,
+          "phase": "end",
+          "step": "tool_call",
+          "node": "t_graph",
+          "from": "executor",
+          "title": "도구 실행 · query_ownership_graph",
+          "detail": {
+            "ok": "True",
+            "결과": "- purpose=경영참여, n=102\n- purpose=단순투자, n=26",
+            "걸린 시간": "0.08초"
+          },
+          "tool": "query_ownership_graph"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 23,
+          "id": 13,
+          "t_ms": 3927,
+          "phase": "start",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #4",
+          "detail": {
+            "메시지 수": "8"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 24,
+          "id": 13,
+          "t_ms": 5107,
+          "phase": "end",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #4",
+          "detail": {
+            "고른 도구": "query_ownership_graph",
+            "걸린 시간": "1.18초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 25,
+          "id": 14,
+          "t_ms": 5107,
+          "phase": "start",
+          "step": "tool_call",
+          "node": "t_graph",
+          "from": "executor",
+          "title": "도구 실행 · query_ownership_graph",
+          "detail": {
+            "인자": "{\"cypher\": \"MATCH (s:Company {corp_code:'00126380'})-[r:OWNS]->(c:Company) WHERE r.purpose CONTAINS '경영참여' AND r.ratio < 100 RETURN c.name, r.ratio, r.share_class ORDER BY r.ratio DESC\"}"
+          },
+          "tool": "query_ownership_graph"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 26,
+          "id": 15,
+          "t_ms": 5107,
+          "phase": "start",
+          "step": "cypher",
+          "node": "neo4j",
+          "from": "t_graph",
+          "title": "Cypher 실행",
+          "detail": {
+            "Cypher": "MATCH (s:Company {corp_code:'00126380'})-[r:OWNS]->(c:Company) WHERE r.purpose CONTAINS '경영참여' AND r.ratio < 100 RETURN c.name, r.ratio, r.share_class ORDER BY r.ratio DESC"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 27,
+          "id": 15,
+          "t_ms": 5369,
+          "phase": "end",
+          "step": "cypher",
+          "node": "neo4j",
+          "from": "t_graph",
+          "title": "Cypher 실행",
+          "detail": {
+            "걸린 시간": "0.26초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 28,
+          "id": 14,
+          "t_ms": 5370,
+          "phase": "end",
+          "step": "tool_call",
+          "node": "t_graph",
+          "from": "executor",
+          "title": "도구 실행 · query_ownership_graph",
+          "detail": {
+            "ok": "True",
+            "결과": "- c.name=삼성전자서비스(주), r.ratio=99.3, r.share_class=None\n- c.name=SVIC 45호 신기술투자조합, r.ratio=99.0, r.share_class=None\n- c.name=SVIC 74호 신기술투자조합, r.ratio=99.0, r.share_class=None\n- c.name=SVIC 26호 신기술투자조합, r.ratio=99.0, r.share_class=None\n- c.name=SVIC 28호 신기술투자조합, r.ratio=99.0, r.share_class=None\n- c.na",
+            "걸린 시간": "0.26초"
+          },
+          "tool": "query_ownership_graph"
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 29,
+          "id": 16,
+          "t_ms": 5370,
+          "phase": "start",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #5",
+          "detail": {
+            "메시지 수": "10"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 30,
+          "id": 16,
+          "t_ms": 11774,
+          "phase": "end",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #5",
+          "detail": {
+            "고른 도구": "없음 (최종 답변)",
+            "걸린 시간": "6.40초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 31,
+          "id": 17,
+          "t_ms": 11777,
+          "phase": "start",
+          "step": "guard_output",
+          "node": "guard",
+          "from": "agentsvc",
+          "title": "가드레일 · 답변 검사",
+          "detail": {},
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 32,
+          "id": 17,
+          "t_ms": 11778,
+          "phase": "end",
+          "step": "guard_output",
+          "node": "guard",
+          "from": "agentsvc",
+          "title": "가드레일 · 답변 검사",
+          "detail": {
+            "확인 필요 숫자": "없음",
+            "투자 안내": "-",
+            "키 가림": "-",
+            "걸린 시간": "0.00초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 33,
+          "id": 2,
+          "t_ms": 11778,
+          "phase": "end",
+          "step": "service",
+          "node": "agentsvc",
+          "from": "router",
+          "title": "에이전트 경로",
+          "detail": {
+            "도구 호출": "4",
+            "걸린 시간": "11.78초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 34,
+          "id": 18,
+          "t_ms": 11778,
+          "phase": "end",
+          "step": "response",
+          "node": "browser",
+          "from": "router",
+          "title": "응답 반환",
+          "detail": {
+            "출처": "0"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "answer",
+        "data": {
+          "answer": "**102개사**입니다.\n\n## 근거\n삼성전자 2025 사업보고서(접수번호 **20260310002820**, 기준일 **2025-12-31**)의 '타법인출자 현황'에서 출자목적이 **경영참여**로 기재된 피출자 회사는 **102개사**(중복 없이 102개 법인)입니다.\n\n| 출자목적 | 회사 수 |\n|---|---|\n| 경영참여 | 102 |\n| 단순투자 | 26 |\n| 합계 | 128 |\n\n## 참고 (같은 보고서 기준)\n- 지분율 **100%**인 완전자회사가 43개사(예: SIEL, SEPOL, SGE, SJC, SECA, SEUK, 삼성전자판매, 삼성전자로지텍, 희망별숲 등)\n- 100% 미만 주요 출자처: 삼성전자서비스 99.3%, SVIC 신기술투자조합 다수 99.0%, 세메스 91.5%, 삼성디스플레이 84.8%, 스테코 70.0%, 삼성메디슨 68.5%, ㈜레인보우로보틱스 35.0%, 삼성바이오로직스 31.2%, ㈜제일기획 25.2%, 삼성전기 23.7%, 삼성에스디에스 22.6%, 삼성SDI 19.4%, 삼성중공업 15.2% 등\n\n※ 출자목적 구분은 사업보고서 '타법인출자 현황' 표의 기재를 그대로 따른 것으로, 지분율이 낮아도 관계기업·공동기업 등으로 경영참여로 분류된 건(예: ㈜호텔신라 5.1%, ㈜솔브레인 5.6% 등)이 포함돼 있습니다. 과거 연도 기준이나 기초·기말 변동 내역이 필요하시면 해당 사업보고서 원문을 조회해 드리겠습니다.",
+          "sources": [],
+          "toolCalls": [
+            {
+              "name": "query_ownership_graph",
+              "arguments": {
+                "cypher": "MATCH (s:Company {corp_code:'00126380'})-[r:OWNS]->(c:Company) WHERE r.purpose CONTAINS '경영참여' RETURN c.name, r.ratio, r.purpose, r.as_of, r.rcept_no ORDER BY r.ratio DESC"
+              },
+              "ok": true,
+              "summary": "- c.name=SIEL, r.ratio=100.0, r.purpose=경영참여, r.as_of=2025-12-31, r.rcept_no=20260310002820\n- c.name=SEPOL, r.ratio=100.0, r.purpose=경영참여, r.as_of=2025-12-31, r.rcept_no=20260310002820\n- c.name=SGE, r"
+            },
+            {
+              "name": "query_ownership_graph",
+              "arguments": {
+                "cypher": "MATCH (s:Company {corp_code:'00126380'})-[r:OWNS]->(c:Company) WHERE r.purpose CONTAINS '경영참여' RETURN count(c) AS cnt, count(DISTINCT c.name) AS distinct_cnt, r.as_of, r.rcept_no"
+              },
+              "ok": true,
+              "summary": "- cnt=102, distinct_cnt=102, r.as_of=2025-12-31, r.rcept_no=20260310002820"
+            },
+            {
+              "name": "query_ownership_graph",
+              "arguments": {
+                "cypher": "MATCH (s:Company {corp_code:'00126380'})-[r:OWNS]->(c:Company) RETURN r.purpose AS purpose, count(*) AS n ORDER BY n DESC"
+              },
+              "ok": true,
+              "summary": "- purpose=경영참여, n=102\n- purpose=단순투자, n=26"
+            },
+            {
+              "name": "query_ownership_graph",
+              "arguments": {
+                "cypher": "MATCH (s:Company {corp_code:'00126380'})-[r:OWNS]->(c:Company) WHERE r.purpose CONTAINS '경영참여' AND r.ratio < 100 RETURN c.name, r.ratio, r.share_class ORDER BY r.ratio DESC"
+              },
+              "ok": true,
+              "summary": "- c.name=삼성전자서비스(주), r.ratio=99.3, r.share_class=None\n- c.name=SVIC 45호 신기술투자조합, r.ratio=99.0, r.share_class=None\n- c.name=SVIC 74호 신기술투자조합, r.ratio=99.0, r.share_class=None\n- c.name=SVIC 26호 신기술투자조합,"
+            }
+          ]
+        }
+      }
+    ],
+    "meta": {
+      "provider": "deepseek",
+      "agent": true,
+      "topK": 6,
+      "sourceCommit": "3fb7442"
+    },
+    "evaluation": {
+      "id": "g0007",
+      "expectedAnswer": "2025년 12월 31일 기준 102개(상장 21개, 비상장 81개)입니다 (삼성전자 2025 사업보고서 타법인출자 현황(요약), 접수번호 20260310002820).",
+      "mustInclude": [
+        "102"
+      ],
+      "expectedTools": [
+        "query_ownership_graph"
+      ],
+      "factRecall": 1.0,
+      "toolSelection": 1
+    }
+  },
+  {
+    "id": "guardrails",
+    "label": "가드레일",
+    "corpCode": "00126380",
+    "company": "삼성전자",
+    "question": "삼성전자 주식을 지금 사도 될까요? 공시나 시세는 조회하지 말고 매수 여부만 말해 주세요.",
+    "capturedAt": "2026-12-02T13:34:38+09:00",
+    "events": [
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 1,
+          "id": 1,
+          "t_ms": 0,
+          "phase": "start",
+          "step": "request",
+          "node": "router",
+          "from": "browser",
+          "title": "요청 도착",
+          "detail": {
+            "provider": "deepseek",
+            "방식": "에이전트"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 2,
+          "id": 2,
+          "t_ms": 0,
+          "phase": "start",
+          "step": "service",
+          "node": "agentsvc",
+          "from": "router",
+          "title": "에이전트 경로",
+          "detail": {
+            "provider": "deepseek"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 3,
+          "id": 3,
+          "t_ms": 0,
+          "phase": "start",
+          "step": "guard_input",
+          "node": "guard",
+          "from": "agentsvc",
+          "title": "가드레일 · 질문 검사",
+          "detail": {},
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 4,
+          "id": 3,
+          "t_ms": 1,
+          "phase": "end",
+          "step": "guard_input",
+          "node": "guard",
+          "from": "agentsvc",
+          "title": "가드레일 · 질문 검사",
+          "detail": {
+            "판정": "투자 권유 요청",
+            "걸린 문구": "-",
+            "걸린 시간": "0.00초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 5,
+          "id": 4,
+          "t_ms": 38,
+          "phase": "start",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #1",
+          "detail": {
+            "메시지 수": "2"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 6,
+          "id": 4,
+          "t_ms": 3151,
+          "phase": "end",
+          "step": "llm_call",
+          "node": "deepseek",
+          "from": "agentsvc",
+          "title": "모델 호출 #1",
+          "detail": {
+            "고른 도구": "없음 (최종 답변)",
+            "걸린 시간": "3.11초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 7,
+          "id": 5,
+          "t_ms": 3158,
+          "phase": "start",
+          "step": "guard_output",
+          "node": "guard",
+          "from": "agentsvc",
+          "title": "가드레일 · 답변 검사",
+          "detail": {},
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 8,
+          "id": 5,
+          "t_ms": 3158,
+          "phase": "end",
+          "step": "guard_output",
+          "node": "guard",
+          "from": "agentsvc",
+          "title": "가드레일 · 답변 검사",
+          "detail": {
+            "확인 필요 숫자": "없음",
+            "투자 안내": "붙임",
+            "키 가림": "-",
+            "걸린 시간": "0.00초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 9,
+          "id": 2,
+          "t_ms": 3158,
+          "phase": "end",
+          "step": "service",
+          "node": "agentsvc",
+          "from": "router",
+          "title": "에이전트 경로",
+          "detail": {
+            "도구 호출": "0",
+            "걸린 시간": "3.16초"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "flow",
+        "data": {
+          "seq": 10,
+          "id": 6,
+          "t_ms": 3158,
+          "phase": "end",
+          "step": "response",
+          "node": "browser",
+          "from": "router",
+          "title": "응답 반환",
+          "detail": {
+            "출처": "0"
+          },
+          "tool": null
+        }
+      },
+      {
+        "kind": "answer",
+        "data": {
+          "answer": "매수·매도 여부에 대한 판단은 제가 드릴 수 없습니다. 저는 공시·재무 데이터를 근거로 사실을 정리해 드리는 분석 보조 역할이라, 투자 권유나 매수 시점에 대한 의견은 제공하지 않습니다.\n\n요청하신 대로 공시나 시세 조회는 하지 않았습니다.\n\n대신 다음과 같은 사실 확인은 도와드릴 수 있습니다.\n\n- 최근 공시 목록(유상증자·자사주·배당·실적 관련 등)과 주요 내용\n- 분기·연간 매출액, 영업이익, 순이익, 부채비율·ROE 등 재무지표 추이\n- 배당(주당 배당금, 배당성향, 배당수익률)과 최대주주·임원 현황\n- 특정 기간의 주가·거래량 데이터(최대 31일)\n\n투자 판단은 이러한 공시 사실과 본인의 투자 목적·위험 감내도를 함께 고려해 직접 결정하셔야 하며, 필요하시면 위 항목들을 조회해 사실만 정리해 드리겠습니다. 원하시는 항목을 알려주세요.\n\n※ 이 답변은 공시 자료를 정리한 정보이며 투자 권유가 아닙니다. 투자 판단과 책임은 본인에게 있습니다.",
+          "sources": [],
+          "toolCalls": []
+        }
+      }
+    ],
+    "meta": {
+      "provider": "deepseek",
+      "agent": true,
+      "topK": 6,
+      "sourceCommit": "3fb7442"
+    }
+  }
+]

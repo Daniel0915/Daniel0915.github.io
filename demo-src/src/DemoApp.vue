@@ -1,0 +1,130 @@
+<template>
+  <a class="demo-skip" href="#main">본문으로 건너뛰기</a>
+  <nav class="nav demo-nav" aria-label="탐색">
+    <a class="nav-brand" href="../../">김도형 <span>포트폴리오</span></a>
+    <a href="../../projects/graphrag/">프로젝트 상세</a>
+    <a href="#videos">시연 영상</a>
+  </nav>
+
+  <main id="main" class="page">
+    <header class="demo-intro">
+      <div>
+        <p class="demo-eyebrow">사이드 프로젝트 · 실제 실행 기록</p>
+        <h1>투자 비서 Agent</h1>
+        <p>질문을 선택하면 DeepSeek가 실제로 반환한 답변과 검색·도구 호출·검증 흐름이 채팅 옆에 펼쳐집니다.</p>
+      </div>
+      <span class="demo-badge">2026.12.02 실행</span>
+    </header>
+
+    <section class="demo-questions" aria-labelledby="questions-title">
+      <div class="demo-section-heading">
+        <h2 id="questions-title">질문 선택</h2>
+        <p>실행 기록을 재생합니다. 단계별 시간은 당시 측정값입니다.</p>
+      </div>
+      <div class="demo-choices">
+        <button
+          v-for="recording in recordings"
+          :key="recording.id"
+          type="button"
+          class="demo-choice"
+          :data-case="recording.id"
+          :aria-pressed="selected?.id === recording.id"
+          :disabled="playing"
+          @click="replay(recording)"
+        >
+          <span>{{ recording.label }}</span>
+          {{ recording.question }}
+        </button>
+      </div>
+    </section>
+
+    <div class="layout-grid with-flow">
+      <div class="chat-column">
+        <div v-if="selected" class="demo-run">
+          <div>
+            <strong>{{ selected.company }}</strong>
+            <span>{{ playing ? '재생 중' : '재생 완료' }}</span>
+          </div>
+          <button class="btn btn-ghost" type="button" :disabled="playing" @click="reset">처음부터</button>
+        </div>
+        <ChatPanel :key="chatKey" ref="chat" :corp-code="selected?.corpCode ?? ''" @replay="selected && replay(selected)" />
+
+        <section v-if="!playing && selected?.evaluation" class="card panel demo-evaluation" aria-labelledby="run-eval-title">
+          <h2 id="run-eval-title">이번 응답의 자동 평가</h2>
+          <dl>
+            <div><dt>평가 문항</dt><dd><code>{{ selected.evaluation.id }}</code></dd></div>
+            <div><dt>기대 답변</dt><dd>{{ selected.evaluation.expectedAnswer }}</dd></div>
+            <div>
+              <dt>필수 사실 포함률</dt>
+              <dd>{{ selected.evaluation.factRecall * 100 }}% · 필수 문구 {{ selected.evaluation.mustInclude.join(', ') }}</dd>
+            </div>
+            <div>
+              <dt>기대 도구 사용</dt>
+              <dd>{{ selected.evaluation.toolSelection ? '충족' : '미충족' }} · <code>{{ selected.evaluation.expectedTools.join(', ') }}</code></dd>
+            </div>
+          </dl>
+          <p>정답셋의 필수 문구와 도구 호출 여부를 확인했습니다.</p>
+          <a href="../../projects/graphrag/#evaluation">72문항 종합 평가 보기 →</a>
+        </section>
+      </div>
+      <FlowPanel :key="chatKey" />
+    </div>
+
+    <section class="demo-videos" id="videos" aria-labelledby="videos-title">
+      <div class="demo-section-heading">
+        <h2 id="videos-title">실제 앱 시연 영상</h2>
+        <p>개발 중 실제 앱에서 녹화한 화면입니다.</p>
+      </div>
+      <div class="demo-video-grid">
+        <figure v-for="video in videos" :key="video.file" class="card">
+          <video controls playsinline preload="metadata" :aria-label="video.title">
+            <source :src="'../../assets/media/' + video.file + '.mp4'" type="video/mp4">
+            <a :href="'../../assets/media/' + video.file + '.mp4'">영상 다운로드</a>
+          </video>
+          <figcaption><strong>{{ video.title }}</strong><span>{{ video.description }}</span></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+</template>
+
+<script setup lang="ts">
+import { nextTick, ref } from "vue";
+import { recordings, type Recording } from "./api";
+import ChatPanel from "./components/ChatPanel.vue";
+import FlowPanel from "./components/FlowPanel.vue";
+import { flowStore } from "./flowStore";
+
+const videos = [
+  { file: "request-flow", title: "요청 흐름", description: "채팅 질문에서 모델·검색·검증을 거쳐 답변이 표시되는 과정" },
+  { file: "agent-mcp", title: "MCP", description: "KRX 시세와 DART 배당 도구 호출" },
+  { file: "tool-calling", title: "Tool Calling", description: "질문에 필요한 조회·계산 도구 선택" },
+  { file: "guardrails", title: "가드레일", description: "부적절한 입력과 투자 권유·근거 점검" },
+];
+
+const chat = ref<InstanceType<typeof ChatPanel> | null>(null);
+const selected = ref<Recording | null>(null);
+const playing = ref(false);
+const chatKey = ref(0);
+
+async function replay(recording: Recording) {
+  if (playing.value) return;
+  selected.value = recording;
+  playing.value = true;
+  await nextTick();
+  try {
+    await chat.value?.askRecorded(recording.question);
+  } finally {
+    playing.value = false;
+  }
+}
+
+function reset() {
+  selected.value = null;
+  flowStore.events = [];
+  flowStore.startedAt = null;
+  flowStore.running = false;
+  flowStore.outcome = null;
+  chatKey.value++;
+}
+</script>
