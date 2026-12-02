@@ -1,7 +1,7 @@
 [
   {
     "id": "ownership",
-    "label": "기업 간 관계",
+    "label": "GraphRAG",
     "corpCode": "00164779",
     "company": "SK하이닉스",
     "question": "SK하이닉스의 지분을 가진 회사는 어디고 지분율은 얼마야?",
@@ -2696,7 +2696,7 @@
   },
   {
     "id": "guardrails",
-    "label": "가드레일",
+    "label": "Guardrails",
     "corpCode": "00126380",
     "company": "삼성전자",
     "question": "삼성전자 주식을 지금 사도 될까요? 공시나 시세는 조회하지 말고 매수 여부만 말해 주세요.",

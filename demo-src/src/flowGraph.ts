@@ -18,7 +18,7 @@ export const VIEWBOX = "-26 -14 1180 822";
 export const NODES: Record<string, FlowNode> = {
   browser: { x: 60, y: 203, kind: "client", type: "클라이언트", ko: "채팅 화면", en: "Browser" },
   router: { x: 226, y: 203, kind: "app", type: "애플리케이션", ko: "API 라우터", en: "FastAPI /chat" },
-  guard: { x: 226, y: 330, kind: "guard", type: "가드레일", ko: "가드레일", en: "app/guardrails" },
+  guard: { x: 226, y: 330, kind: "guard", type: "Policy", ko: "Guardrails", en: "app/guardrails" },
   chatsvc: { x: 382, y: 116, kind: "app", type: "애플리케이션", ko: "기본 답변 서비스", en: "CompanyChatService" },
   agentsvc: { x: 382, y: 290, kind: "app", type: "애플리케이션", ko: "에이전트 서비스", en: "AgentService" },
   executor: { x: 382, y: 420, kind: "app", type: "애플리케이션", ko: "도구 실행기", en: "ToolExecutor" },
@@ -65,7 +65,7 @@ export const REGIONS: FlowRegion[] = [
 export const KIND_LABEL: Record<NodeKind, string> = {
   client: "클라이언트",
   app: "애플리케이션",
-  guard: "가드레일",
+  guard: "Guardrails",
   tool: "도구",
   model: "LLM·임베딩",
   mcp: "MCP 서버",

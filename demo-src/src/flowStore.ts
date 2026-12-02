@@ -55,7 +55,7 @@ export function steps(events: FlowEvent[], running = true): FlowStep[] {
         step: e.step,
         node: e.node,
         from: e.from,
-        title: e.title,
+        title: e.title.replace(/^가드레일(?= ·)/, "Guardrails"),
         tool: e.tool,
         startMs: e.t_ms,
         endMs: e.phase === "start" ? null : e.t_ms,

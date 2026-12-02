@@ -2,8 +2,6 @@
   <div class="card elev-sm panel">
     <h2 class="card-title">투자 비서 채팅</h2>
 
-    <p class="answer-mode text-muted">답변: DeepSeek · 에이전트 (도구 사용)</p>
-
     <div class="chat-log" ref="chatLogEl" role="log" aria-label="대화 기록">
       <p v-if="!messages.length" class="demo-chat-empty">위에서 질문을 선택하면 실제 답변이 이곳에 표시됩니다.</p>
       <div
@@ -14,7 +12,7 @@
         <div v-if="m.role === 'assistant'" class="markdown-body" v-html="renderMarkdown(m.content)"></div>
         <template v-else>{{ m.content }}</template>
       </div>
-      <div v-if="sending" class="chat-bubble assistant typing" aria-live="polite" aria-label="답변 재생 중">
+      <div v-if="sending" class="chat-bubble assistant typing" aria-live="polite" aria-label="답변을 불러오는 중">
         <span class="typing-dot"></span>
         <span class="typing-dot"></span>
         <span class="typing-dot"></span>

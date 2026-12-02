@@ -39,12 +39,9 @@
     </section>
 
     <div class="layout-grid with-flow">
-      <div class="chat-column">
+      <div class="chat-column" :aria-busy="playing">
         <div v-if="selected" class="demo-run">
-          <div>
-            <strong>{{ selected.company }}</strong>
-            <span>{{ playing ? '재생 중' : '재생 완료' }}</span>
-          </div>
+          <strong>{{ selected.company }}</strong>
           <button class="btn btn-ghost" type="button" :disabled="playing" @click="reset">처음부터</button>
         </div>
         <ChatPanel :key="chatKey" ref="chat" :corp-code="selected?.corpCode ?? ''" @replay="selected && replay(selected)" />
@@ -101,7 +98,7 @@ const videos = [
   { file: "request-flow", title: "요청 흐름", description: "채팅 질문에서 모델·검색·검증을 거쳐 답변이 표시되는 과정" },
   { file: "agent-mcp", title: "MCP", description: "KRX 시세와 DART 배당 도구 호출" },
   { file: "tool-calling", title: "Tool Calling", description: "질문에 필요한 조회·계산 도구 선택" },
-  { file: "guardrails", title: "가드레일", description: "부적절한 입력과 투자 권유·근거 점검" },
+  { file: "guardrails", title: "Guardrails", description: "부적절한 입력과 투자 권유·근거 점검" },
 ];
 
 const chat = ref<InstanceType<typeof ChatPanel> | null>(null);
