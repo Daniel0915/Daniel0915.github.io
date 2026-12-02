@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="네 서비스에 흩어진 회원·인증 기능을 공통 API로 묶고 로그인 갱신과 회원 데이터 연동을 개선했습니다.">
+  <title>회원·인증 공통화 · 김도형</title>
+  <link rel="stylesheet" href="../../assets/theme.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../../">김도형 <span>Backend Engineer</span></a>
+      <nav class="header-nav" aria-label="탐색">
+        <a href="../../#experience">경력</a>
+        <a href="../../#projects">프로젝트 목록</a>
+      </nav>
+    </div>
+  </header>
+  <div class="project-shell">
+    <nav class="project-toc" aria-label="프로젝트 목차" data-section-nav>
+      <p>이 페이지에서</p>
+      <a href="#overview" aria-current="location">개요</a>
+      <a href="#context">배경과 과제</a>
+      <a href="#implementation">담당 업무와 구현</a>
+      <a href="#results">결과</a>
+      <a href="#stack">사용 기술</a>
+    </nav>
+    <main class="project-main work-case" id="main">
+      <header class="project-hero" id="overview">
+        <p class="eyebrow">업무 프로젝트 · 동화세상에듀코</p>
+        <h1>회원·인증 공통화</h1>
+        <p class="lead">네 서비스에 흩어진 회원·인증 기능을 공통 API로 묶고 로그인 갱신과 회원 데이터 연동을 개선했습니다.</p>
+        <dl class="case-meta">
+          <div><dt>기간</dt><dd>2023.09 · 1개월 / 2024.12 · 1개월</dd></div>
+          <div><dt>팀</dt><dd>개발자 2명</dd></div>
+          <div><dt>담당</dt><dd>공통 회원·인증 API, 토큰 처리와 서로 다른 데이터베이스 연동 개발</dd></div>
+        </dl>
+      </header>
+      <section class="project-section" id="context" aria-labelledby="context-title">
+        <div class="section-heading"><h2 id="context-title">배경과 과제</h2></div>
+        <p class="prose">잦은 재로그인으로 사용자 불편이 발생했고 가입·로그인·본인인증 정책이 네 서비스에 나뉘어 있었습니다. MS SQL Server와 MySQL에 나뉜 통합 회원 정보, 서비스별 상태, 소셜 연결 이력도 연결해야 했습니다.</p>
+      </section>
+      <section class="project-section" id="implementation" aria-labelledby="implementation-title">
+        <div class="section-heading"><h2 id="implementation-title">담당 업무와 구현</h2></div>
+        <ul class="challenge-list">
+          <li><h3>회원 기능과 외부 인증을 공통 API에 연결</h3><p>회원가입·로그인·비밀번호 재설정·동의 이력·휴면 처리의 공통 경로를 구현했습니다. Google·Naver·Kakao 소셜 로그인과 KMC 본인인증의 연동 지점을 통합했습니다.</p></li>
+          <li><h3>로그인 토큰과 재발급용 토큰의 역할 분리</h3><p>로그인에 쓰는 JWT와 갱신에 쓰는 Redis 리프레시 토큰의 발급·검증·재발급·폐기를 구현했습니다. 비밀번호 등 민감한 요청값은 RSA 공개키로 암호화한 뒤 서버에서 복호화하는 흐름을 적용했습니다.</p></li>
+        </ul>
+        <figure class="case-diagram">
+          <figcaption>공통 인증 API에서 다루는 흐름</figcaption>
+          <ol>
+          <li><strong>서비스별 요청</strong><small>회원·로그인·본인인증</small></li>
+          <li><strong>공통 회원·인증 API</strong><small>상태·연결 이력 확인</small></li>
+          <li><strong>회원 데이터 연동</strong><small>MS SQL Server · MySQL</small></li>
+          <li><strong>토큰 발급 또는 갱신</strong><small>JWT · Redis Refresh Token</small></li>
+          </ol>
+        </figure>
+      </section>
+      <section class="project-section" id="results" aria-labelledby="results-title">
+        <div class="section-heading"><h2 id="results-title">결과</h2></div>
+        <p class="prose">네 서비스의 회원·인증 기능을 공통 API로 연결했습니다. 회원 통합 전환율은 2024년 12월 23일부터 2025년 1월 13일까지 집계한 값입니다.</p>
+        <dl class="case-metrics">
+          <div><dt>통합 대상</dt><dd>4개 서비스</dd></div>
+          <div><dt>로그인 유지 시간</dt><dd>6시간 → 최소 2개월</dd></div>
+          <div><dt>회원 통합 전환율</dt><dd>약 20%</dd></div>
+        </dl>
+      </section>
+      <section class="project-section" id="stack" aria-labelledby="stack-title">
+        <div class="section-heading"><h2 id="stack-title">사용 기술</h2></div>
+        <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>OAuth2</li><li>JWT</li><li>Redis</li><li>JPA</li><li>MyBatis</li><li>MS SQL Server</li><li>MySQL</li><li>RSA</li></ul>
+      </section>
+      <nav class="case-navigation" aria-label="다른 프로젝트">
+        <a href="../web-chat-notifications/"><span>이전 프로젝트</span>웹 채팅·브라우저 알림</a>
+        <a href="../platform-operations/"><span>다음 프로젝트</span>플랫폼 API·백오피스·배치 운영 →</a>
+      </nav>
+      <footer class="site-footer"><span>김도형 · Backend Engineer</span><a href="../../#projects">프로젝트 목록 ↑</a></footer>
+    </main>
+  </div>
+</body>
+</html>

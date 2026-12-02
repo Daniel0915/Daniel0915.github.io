@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="카드·퀵결제를 연동하고 외부 결제 승인 뒤 내부 주문 저장이 실패할 때 승인 상태를 되돌리는 흐름을 개선했습니다.">
+  <title>Toss PG 결제 연동·실패 처리 개선 · 김도형</title>
+  <link rel="stylesheet" href="../../assets/theme.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../../">김도형 <span>Backend Engineer</span></a>
+      <nav class="header-nav" aria-label="탐색">
+        <a href="../../#experience">경력</a>
+        <a href="../../#projects">프로젝트 목록</a>
+      </nav>
+    </div>
+  </header>
+  <div class="project-shell">
+    <nav class="project-toc" aria-label="프로젝트 목차" data-section-nav>
+      <p>이 페이지에서</p>
+      <a href="#overview" aria-current="location">개요</a>
+      <a href="#context">배경과 과제</a>
+      <a href="#implementation">담당 업무와 구현</a>
+      <a href="#results">결과</a>
+      <a href="#stack">사용 기술</a>
+    </nav>
+    <main class="project-main work-case" id="main">
+      <header class="project-hero" id="overview">
+        <p class="eyebrow">업무 프로젝트 · 동화세상에듀코</p>
+        <h1>Toss PG 결제 연동·실패 처리 개선</h1>
+        <p class="lead">카드·퀵결제를 연동하고 외부 결제 승인 뒤 내부 주문 저장이 실패할 때 승인 상태를 되돌리는 흐름을 개선했습니다.</p>
+        <dl class="case-meta">
+          <div><dt>기간</dt><dd>2024.12 · 1개월</dd></div>
+          <div><dt>팀</dt><dd>개발자 2명 · 기획자 1명</dd></div>
+          <div><dt>담당</dt><dd>결제 API 연동, 자동 취소 요청, 실패 응답과 예외 로그 개선</dd></div>
+        </dl>
+      </header>
+      <section class="project-section" id="context" aria-labelledby="context-title">
+        <div class="section-heading"><h2 id="context-title">배경과 과제</h2></div>
+        <p class="prose">교육비 결제 수단을 늘리기 위해 Toss의 카드·퀵결제를 도입했습니다. 외부 PG의 승인은 성공했는데 내부 저장이 실패하면 결제와 주문 상태가 달라졌습니다. 결제 오류의 원인이 PG인지 내부 처리인지도 운영자가 구분할 수 있어야 했습니다.</p>
+      </section>
+      <section class="project-section" id="implementation" aria-labelledby="implementation-title">
+        <div class="section-heading"><h2 id="implementation-title">담당 업무와 구현</h2></div>
+        <ul class="challenge-list">
+          <li><h3>승인 후 저장 실패를 별도 분기로 처리</h3><p>자동 취소에 넘길 금액과 요청 구분을 보완했습니다. PG 응답 오류와 내부 오류를 결과 코드와 예외 로그에서 구분하고, 현금영수증 응답의 누락값도 처리했습니다.</p></li>
+          <li><h3>결제 화면과 서버 처리 기준을 함께 정의</h3><p>기획자와 성공·실패·취소별 사용자 메시지와 화면 흐름을 정했습니다. 같은 분기를 기준으로 흐름도와 API 시퀀스 다이어그램을 문서화했습니다.</p></li>
+        </ul>
+        <figure class="case-diagram">
+          <figcaption>PG 승인이 끝난 뒤 주문 저장이 실패한 경우</figcaption>
+          <ol>
+          <li><strong>PG 승인 확인</strong><small>Toss 카드·퀵결제</small></li>
+          <li><strong>주문 저장 실패</strong><small>내부 저장 오류 분기</small></li>
+          <li><strong>PG 자동 취소</strong><small>승인 금액과 취소 요청 검증</small></li>
+          <li><strong>취소 결과 안내</strong><small>상태별 사용자 메시지·운영 로그</small></li>
+          </ol>
+        </figure>
+      </section>
+      <section class="project-section" id="results" aria-labelledby="results-title">
+        <div class="section-heading"><h2 id="results-title">결과</h2></div>
+        <p class="prose">승인 금액과 처리 구분을 보완해 내부 저장 실패 뒤 취소 요청이 올바르게 전달되도록 했습니다. 아래 지표는 담당 결제 기능의 운영 기록입니다.</p>
+        <dl class="case-metrics">
+          <div><dt>PG 사용률</dt><dd>19% → 61%</dd></div>
+          <div><dt>결제 문의 처리 시간</dt><dd>약 30% 감소</dd></div>
+        </dl>
+      </section>
+      <section class="project-section" id="stack" aria-labelledby="stack-title">
+        <div class="section-heading"><h2 id="stack-title">사용 기술</h2></div>
+        <ul class="tags"><li>Java</li><li>Spring</li><li>MyBatis</li></ul>
+      </section>
+      <nav class="case-navigation" aria-label="다른 프로젝트">
+        <a href="../erp-java-api/"><span>이전 프로젝트</span>레거시 ERP의 Java API 전환</a>
+        <a href="../web-chat-notifications/"><span>다음 프로젝트</span>웹 채팅·브라우저 알림 →</a>
+      </nav>
+      <footer class="site-footer"><span>김도형 · Backend Engineer</span><a href="../../#projects">프로젝트 목록 ↑</a></footer>
+    </main>
+  </div>
+</body>
+</html>

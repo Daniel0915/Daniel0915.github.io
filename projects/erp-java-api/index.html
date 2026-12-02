@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="교육 플랫폼의 레거시 ASP·ERP 기능을 Java API로 옮기고 업무 로직, 외부 연동, 접근 정책의 경계를 나눴습니다.">
+  <title>레거시 ERP의 Java API 전환 · 김도형</title>
+  <link rel="stylesheet" href="../../assets/theme.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../../">김도형 <span>Backend Engineer</span></a>
+      <nav class="header-nav" aria-label="탐색">
+        <a href="../../#experience">경력</a>
+        <a href="../../#projects">프로젝트 목록</a>
+      </nav>
+    </div>
+  </header>
+  <div class="project-shell">
+    <nav class="project-toc" aria-label="프로젝트 목차" data-section-nav>
+      <p>이 페이지에서</p>
+      <a href="#overview" aria-current="location">개요</a>
+      <a href="#context">배경과 과제</a>
+      <a href="#implementation">담당 업무와 구현</a>
+      <a href="#results">결과</a>
+      <a href="#stack">사용 기술</a>
+    </nav>
+    <main class="project-main work-case" id="main">
+      <header class="project-hero" id="overview">
+        <p class="eyebrow">업무 프로젝트 · 동화세상에듀코</p>
+        <h1>레거시 ERP의 Java API 전환</h1>
+        <p class="lead">교육 플랫폼의 레거시 ASP·ERP 기능을 Java API로 옮기고 업무 로직, 외부 연동, 접근 정책의 경계를 나눴습니다.</p>
+        <dl class="case-meta">
+          <div><dt>기간</dt><dd>2026.02 – 현재</dd></div>
+          <div><dt>팀</dt><dd>개발자 2명</dd></div>
+          <div><dt>담당</dt><dd>업무 도메인별 API 전환, 응답 규격, 외부 연동 테스트와 접근 정책 구현</dd></div>
+        </dl>
+      </header>
+      <section class="project-section" id="context" aria-labelledby="context-title">
+        <div class="section-heading"><h2 id="context-title">배경과 과제</h2></div>
+        <p class="prose">회원·주문·상품·코치 프로필 기능을 새로운 API로 옮기면서 프론트엔드가 사용할 요청·응답·오류 규격을 정해야 했습니다. 코치 프로필은 요청자의 역할과 조직 관계, 조회 대상을 함께 확인해야 했고 학교 데이터는 다중 서버에서 중복으로 수집될 수 있었습니다.</p>
+      </section>
+      <section class="project-section" id="implementation" aria-labelledby="implementation-title">
+        <div class="section-heading"><h2 id="implementation-title">담당 업무와 구현</h2></div>
+        <ul class="challenge-list">
+          <li><h3>업무 로직과 외부 플랫폼 연결을 분리</h3><p>코치 프로필 등 업무 코드가 외부 플랫폼 호출 구현에 직접 의존하지 않도록 Port 인터페이스를 두었습니다. 공통 응답, 요청값 검증, HTTP 상태, 오류 형식과 OpenAPI 명세를 정리했습니다.</p></li>
+          <li><h3>프로필 조회 권한을 서버에서 검사</h3><p>역할·소속 관계·대상 사용자에 따라 접근 여부를 판정했습니다. 내부 서비스 간 요청은 HTTP 메서드, 경로, 시간, 사용자 정보를 조합한 HMAC 서명으로 검증했습니다.</p></li>
+          <li><h3>수집 실패와 중복 실행 범위 축소</h3><p>학교알리미의 학교·학생·교원 데이터를 기존 값과 비교해 신규·변경 건을 일괄 저장했습니다. 학교급별로 실패를 격리하고 Redis 기반 ShedLock으로 여러 서버의 중복 실행을 막았습니다.</p></li>
+        </ul>
+        <figure class="case-diagram">
+          <figcaption>외부 플랫폼 조회 흐름</figcaption>
+          <ol>
+          <li><strong>Java API 요청</strong><small>공통 요청 검증</small></li>
+          <li><strong>업무 서비스</strong><small>역할·조직·조회 대상 검사</small></li>
+          <li><strong>Port 인터페이스</strong><small>업무와 연동의 경계</small></li>
+          <li><strong>외부 플랫폼 구현</strong><small>환경별 HTTP 대기시간 적용</small></li>
+          </ol>
+        </figure>
+      </section>
+      <section class="project-section" id="results" aria-labelledby="results-title">
+        <div class="section-heading"><h2 id="results-title">결과</h2></div>
+        <p class="prose">업무 로직과 외부 연동을 분리하고 API의 응답·오류 형식을 공통화했습니다. 외부 플랫폼 HTTP 연결과 응답 대기시간은 환경별로 분리하고 JUnit·Mockito로 연동을 검증했습니다.</p>
+      </section>
+      <section class="project-section" id="stack" aria-labelledby="stack-title">
+        <div class="section-heading"><h2 id="stack-title">사용 기술</h2></div>
+        <ul class="tags"><li>Java 25</li><li>Spring Boot 4</li><li>Spring Security</li><li>JPA</li><li>Redis</li><li>HMAC</li><li>OpenAPI</li><li>JUnit</li><li>Mockito</li><li>ShedLock</li></ul>
+      </section>
+      <nav class="case-navigation" aria-label="다른 프로젝트">
+        <a href="../../#projects"><span>포트폴리오</span>← 프로젝트 목록</a>
+        <a href="../toss-payment/"><span>다음 프로젝트</span>Toss PG 결제 연동·실패 처리 개선 →</a>
+      </nav>
+      <footer class="site-footer"><span>김도형 · Backend Engineer</span><a href="../../#projects">프로젝트 목록 ↑</a></footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -2,28 +2,27 @@
 
 :root {
   color-scheme: light;
-  --paper: #f8f7f3;
-  --surface: #fffefa;
-  --ink: #202722;
-  --body-ink: #37433b;
-  --muted: #57665d;
-  --line: #d8ddd4;
-  --soft: #efefe7;
-  --accent: #275a43;
-  --accent-dark: #193f2d;
-  --accent-soft: #e8efe6;
+  --paper: #f9f9f7;
+  --surface: #ffffff;
+  --ink: #1c2422;
+  --body-ink: #343d3a;
+  --muted: #57615e;
+  --line: #dce0dd;
+  --soft: #f0f2ef;
+  --accent: #2b5d52;
+  --accent-dark: #1c4139;
+  --accent-soft: #e8f0eb;
   --warning: #785126;
   --warning-soft: #f7efe0;
   --radius: 14px;
   --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --shadow: 0 14px 42px rgba(32, 39, 34, .065);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); }
-::selection { background: #d7e6d6; color: var(--ink); }
+::selection { background: #dcebe5; color: var(--ink); }
 a { color: var(--accent); }
 button, input { font: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
