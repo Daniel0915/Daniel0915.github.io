@@ -37,3 +37,20 @@ if (viewer && typeof viewer.showModal === "function") {
   });
   viewer.addEventListener("close", () => opener?.focus());
 }
+
+const demoFrame = document.querySelector("[data-demo-frame]");
+if (demoFrame && "ResizeObserver" in window) {
+  let demoObserver;
+  const fitDemo = () => {
+    demoObserver?.disconnect();
+    const demoApp = demoFrame.contentDocument?.getElementById("app");
+    if (!demoApp) return;
+    demoObserver = new ResizeObserver(() => {
+      const height = Math.ceil(demoApp.getBoundingClientRect().height);
+      if (height > 0) demoFrame.style.height = height + "px";
+    });
+    demoObserver.observe(demoApp);
+  };
+  demoFrame.addEventListener("load", fitDemo);
+  fitDemo();
+}

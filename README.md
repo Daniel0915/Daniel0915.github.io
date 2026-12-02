@@ -1,11 +1,11 @@
 # 김도형 | 백엔드 엔지니어 포트폴리오
 
-이력서·경력기술서 순서를 따르는 경력 소개와 투자 비서 Agent 사이드 프로젝트를 담은 GitHub Pages 사이트입니다.
+이력서와 경력기술서를 바탕으로 작성한 백엔드 경력 소개와 투자 비서 Agent 사이드 프로젝트를 담은 GitHub Pages 사이트입니다.
 
 ## 경로
 
-- `index.html` · 소개, 기술, 경력, 사이드 프로젝트, 자격·학력·병역
-- `projects/graphrag/` · 실제 앱 화면과 동영상, 시스템 설계, 기여, 종합 평가
+- `index.html` · 소개, 경력, 사이드 프로젝트, 기술, 자격·학력·병역
+- `projects/graphrag/` · 인라인 실행 데모, 실제 앱 화면과 동영상, 시스템 설계, 기여, 종합 평가
 - `demos/graphrag/` · 질문을 선택해 대화와 실제 요청 흐름을 재생하는 데모
 - `demo-src/` · Vue 데모 소스와 해당 시점의 응답·출처·도구 호출·SSE 기록
 - `assets/media/` · [실제 프로젝트](https://github.com/Daniel0915/rag-company-report-py/tree/3fb7442/docs/media)의 화면과 시연 영상

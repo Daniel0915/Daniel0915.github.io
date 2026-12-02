@@ -1,25 +1,25 @@
 <template>
-  <a class="demo-skip" href="#main">본문으로 건너뛰기</a>
-  <nav class="nav demo-nav" aria-label="탐색">
-    <a class="nav-brand" href="../../">김도형 <span>포트폴리오</span></a>
-    <a href="../../projects/graphrag/">프로젝트 상세</a>
-    <a href="#videos">시연 영상</a>
-  </nav>
-
-  <main id="main" class="page">
-    <header class="demo-intro">
-      <div>
-        <p class="demo-eyebrow">사이드 프로젝트 · 실제 실행 기록</p>
-        <h1>투자 비서 Agent</h1>
-        <p>질문을 선택하면 DeepSeek가 실제로 반환한 답변과 검색·도구 호출·검증 흐름이 채팅 옆에 펼쳐집니다.</p>
-      </div>
-      <span class="demo-badge">2026.12.02 실행</span>
+  <a class="skip-link" href="#main" v-if="!embedded">본문으로 건너뛰기</a>
+  <header class="site-header" v-if="!embedded">
+    <div class="header-inner">
+      <a class="wordmark" href="../../">김도형 <span>Backend Engineer</span></a>
+      <nav class="header-nav" aria-label="탐색">
+        <a href="../../projects/graphrag/">프로젝트 상세</a>
+        <a href="#videos">시연 영상</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="page demo-page" :class="{ 'demo-embedded': embedded }" :aria-labelledby="embedded ? 'questions-title' : 'demo-title'">
+    <header class="demo-intro" v-if="!embedded">
+      <p class="demo-eyebrow">금융 리서치 · 실행 데모</p>
+      <h1 id="demo-title">투자 비서 Agent</h1>
+      <p>질문을 선택하면 실제 답변이 채팅에 나타납니다. 옆의 요청 흐름에서 모델이 선택한 도구와 각 단계의 결과를 확인할 수 있습니다.</p>
     </header>
 
     <section class="demo-questions" aria-labelledby="questions-title">
       <div class="demo-section-heading">
         <h2 id="questions-title">질문 선택</h2>
-        <p>실행 기록을 재생합니다. 단계별 시간은 당시 측정값입니다.</p>
+        <p>2026년 12월 2일 실행 기록입니다. 단계별 시간은 당시 측정값입니다.</p>
       </div>
       <div class="demo-choices">
         <button
@@ -64,13 +64,13 @@
             </div>
           </dl>
           <p>정답셋의 필수 문구와 도구 호출 여부를 확인했습니다.</p>
-          <a href="../../projects/graphrag/#evaluation">72문항 종합 평가 보기 →</a>
+          <a href="../../projects/graphrag/#evaluation" :target="embedded ? '_top' : undefined">72문항 종합 평가 보기 →</a>
         </section>
       </div>
       <FlowPanel :key="chatKey" />
     </div>
 
-    <section class="demo-videos" id="videos" aria-labelledby="videos-title">
+    <section v-if="!embedded" class="demo-videos" id="videos" aria-labelledby="videos-title">
       <div class="demo-section-heading">
         <h2 id="videos-title">실제 앱 시연 영상</h2>
         <p>개발 중 실제 앱에서 녹화한 화면입니다.</p>
@@ -94,6 +94,8 @@ import { recordings, type Recording } from "./api";
 import ChatPanel from "./components/ChatPanel.vue";
 import FlowPanel from "./components/FlowPanel.vue";
 import { flowStore } from "./flowStore";
+
+const embedded = new URLSearchParams(window.location.search).get("embed") === "1";
 
 const videos = [
   { file: "request-flow", title: "요청 흐름", description: "채팅 질문에서 모델·검색·검증을 거쳐 답변이 표시되는 과정" },
