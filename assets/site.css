@@ -40,6 +40,7 @@ a.button.primary:hover { background: var(--accent); }
 .career-entry:last-child { padding-bottom: 0; }
 .career-entry::before { content: ""; position: absolute; left: calc(-1.35rem - 4px); top: .53rem; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--paper); }
 .career-period, .case-period { color: var(--muted); font: .79rem/1.5 var(--font-mono); }
+.career-duration { color: var(--accent-dark); font-weight: 650; }
 .career-entry h3 { margin-top: .23rem; font-size: 1.12rem; }
 .career-entry > p:not(.career-period) { margin-top: .25rem; color: var(--body-ink); font-size: .94rem; }
 .career-entry .career-role { font-weight: 640; }
@@ -171,11 +172,22 @@ a.button.primary:hover { background: var(--accent); }
 .side-project-copy .side-project-summary { font-weight: 700; }
 .side-project-copy .actions { border-top: 1px solid var(--line); padding-top: .8rem; margin-top: .15rem; }
 
-.request-flow { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); margin-bottom: .85rem; }
-.request-flow iframe { display: block; width: 100%; height: clamp(36rem, 64vw, 45rem); border: 0; }
-.request-flow figcaption { padding: .65rem .95rem; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
-.request-flow-mobile-hint { display: none; }
+.request-flow { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: clamp(.85rem, 2.8vw, 1.45rem); margin-bottom: .85rem; }
 .request-flow + .note { margin-bottom: .85rem; }
+.request-flow-steps { display: grid; gap: 1.22rem; padding: 0; margin: 0; list-style: none; }
+.request-flow-steps > li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 2rem; }
+.request-flow-steps > li:not(:last-child)::after { content: "↓" / ""; color: var(--accent); position: absolute; left: calc((100% - 2rem) / 4); top: calc(100% - .14rem); }
+.request-node, .request-branch { padding: .53rem .75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); min-width: 0; }
+.request-node { grid-column: 1; color: var(--ink); }
+.request-node-model { border-color: var(--accent); background: var(--accent-soft); }
+.request-flow strong, .request-flow small { display: block; word-break: keep-all; }
+.request-flow strong { font-size: .95rem; }
+.request-flow small { color: var(--muted); line-height: 1.45; }
+.request-branch { position: relative; grid-column: 2; background: var(--accent-soft); }
+.request-branch::before { content: "→" / ""; position: absolute; right: calc(100% + .5rem); top: calc(50% - .73rem); color: var(--accent); }
+.request-branch-tools::before { content: "↔" / ""; }
+.request-branch-block { background: var(--warning-soft); }
+.request-flow figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .45rem .85rem; margin-top: 1rem; padding-top: .7rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
 
 @media (max-width: 800px) {
   .project-shell { grid-template-columns: 1fr; gap: 1.35rem; padding-top: 1.2rem; }
@@ -188,7 +200,6 @@ a.button.primary:hover { background: var(--accent); }
   .home-section { grid-template-columns: minmax(0, 1fr); gap: 1.35rem; }
   .side-project-card { grid-template-columns: minmax(0, 1fr); }
   .side-project-visual { border-right: 0; border-bottom: 1px solid var(--line); }
-  .request-flow-mobile-hint { display: inline; }
   .hero { padding: 3.4rem 0 2.75rem; }
   .hero-metrics { gap: .45rem; }
   .hero-metrics dt { font-size: .72rem; }
@@ -201,6 +212,11 @@ a.button.primary:hover { background: var(--accent); }
   .neo4j-diagram li { padding: .5rem; }
   .neo4j-node { font-size: .78rem; }
   .neo4j-edge { font-size: .72rem; }
+  .request-flow-steps > li { grid-template-columns: minmax(0, 1fr); row-gap: .45rem; }
+  .request-flow-steps > li:not(:last-child)::after { left: .6rem; }
+  .request-branch { grid-column: 1; margin-left: 1.5rem; }
+  .request-branch::before { content: "↳" / ""; right: calc(100% + .3rem); top: .35rem; }
+  .request-branch-tools::before { content: "↔" / ""; }
   .skill-list > div, .media-grid, .contribution-grid, .metrics { grid-template-columns: 1fr; }
   .inline-demo iframe { height: 1020px; }
   .inline-demo-bar { padding-inline: .6rem; }

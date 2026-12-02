@@ -4,7 +4,7 @@
 
 ## 경로
 
-- `index.html` · About, Skills, Experience, PROJECT, SIDE PROJECT, Background
+- `index.html` · About, Skills, Experiences, PROJECT, SIDE PROJECT, Background
 - `projects/` · 업무 프로젝트 5개의 사례와 프로젝트별 이전·다음 탐색
 - `projects/graphrag/` · 인라인 실행 데모, 요청 순서도, Neo4j 데이터 모델, 종합 평가
 - `demos/graphrag/` · 질문을 선택해 대화와 실제 요청 흐름을 재생하는 데모
