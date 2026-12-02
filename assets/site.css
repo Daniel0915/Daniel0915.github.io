@@ -82,6 +82,7 @@ a.button.primary:hover { background: var(--accent); }
 .project-hero .lead { max-width: 42rem; color: var(--body-ink); font-size: 1.08rem; }
 .project-hero .tags { margin-top: 1rem; }
 .project-hero .actions { margin-top: 1.3rem; }
+.agent-hero { padding: clamp(1.15rem, 3.5vw, 2.3rem); margin-bottom: 1.55rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .project-section { border-top: 1px solid var(--line); padding: 2.35rem 0 2.7rem; }
 .project-section .section-heading { margin-bottom: 1.2rem; }
 .project-section .section-heading > p { color: var(--muted); margin-top: .4rem; max-width: 43rem; }
@@ -170,6 +171,10 @@ a.button.primary:hover { background: var(--accent); }
 .side-project-copy h3 a:hover { text-decoration: underline; }
 .side-project-copy p:not(.case-period) { color: var(--body-ink); font-size: .91rem; }
 .side-project-copy .side-project-summary { font-weight: 700; }
+.side-project-bullets { display: grid; gap: .42rem; margin: 0; padding-left: 1.14rem; font-size: .9rem; color: var(--body-ink); }
+.side-project-bullets li { word-break: keep-all; overflow-wrap: anywhere; }
+.side-project-bullets li::marker { color: var(--accent); }
+.side-project-bullets strong { color: var(--ink); }
 .side-project-copy .actions { border-top: 1px solid var(--line); padding-top: .8rem; margin-top: .15rem; }
 
 .request-flow { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: clamp(.85rem, 2.8vw, 1.45rem); margin-bottom: .85rem; }
