@@ -4,9 +4,9 @@
 
 ## 경로
 
-- `index.html` · 소개, 기술, 경력, PROJECT, 자격·학력·병역
+- `index.html` · 소개, 기술, 경력, PROJECT, SIDE PROJECT, 자격·학력·병역
 - `projects/` · 업무 프로젝트 5개의 사례와 프로젝트별 이전·다음 탐색
-- `projects/graphrag/` · 인라인 실행 데모, 실제 앱 화면과 동영상, 시스템 설계, 기여, 종합 평가
+- `projects/graphrag/` · 인라인 실행 데모, 요청 순서도, Neo4j 데이터 모델, 종합 평가
 - `demos/graphrag/` · 질문을 선택해 대화와 실제 요청 흐름을 재생하는 데모
 - `demo-src/` · Vue 데모 소스와 해당 시점의 응답·출처·도구 호출·SSE 기록
 - `assets/media/` · [실제 프로젝트](https://github.com/Daniel0915/rag-company-report-py/tree/3fb7442/docs/media)의 화면과 시연 영상

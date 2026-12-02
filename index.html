@@ -19,6 +19,7 @@
         <a href="#skills">기술</a>
         <a href="#experience">경력</a>
         <a href="#projects">PROJECT</a>
+        <a href="#side-projects">SIDE PROJECT</a>
         <a href="#credentials">배경</a>
         <a href="https://github.com/Daniel0915">GitHub ↗</a>
       </nav>
@@ -92,7 +93,7 @@
     </section>
 
     <section id="projects" class="home-section projects-section" aria-labelledby="project-title">
-      <div class="section-heading"><h2 id="project-title">PROJECT</h2><p>업무 프로젝트와 개인 프로젝트의 설계, 담당 업무, 결과</p></div>
+      <div class="section-heading"><h2 id="project-title">PROJECT</h2><p>업무 프로젝트의 설계, 담당 업무, 결과</p></div>
       <div class="project-cards">
         <article>
           <a class="project-card" href="projects/erp-java-api/" aria-labelledby="card-erp">
@@ -137,15 +138,28 @@
             <ul class="tags" aria-label="주요 기술"><li>Kafka</li><li>MyBatis</li><li>Redis</li><li>Scouter</li><li>Slack</li></ul>
           </a>
         </article>
-        <article>
-          <a class="project-card personal-card" href="projects/graphrag/" aria-labelledby="card-agent">
-            <p class="case-period">개인 프로젝트 · 금융 리서치</p>
-            <h3 id="card-agent">투자 비서 Agent</h3>
-            <p>공시·시세·기업 지분을 채팅에서 조회하고 어떤 근거와 도구로 답했는지 보여줍니다. 상세 페이지에서 다섯 질문의 실제 실행을 재생할 수 있습니다.</p>
-            <ul class="tags" aria-label="주요 기술"><li>FastAPI</li><li>Neo4j</li><li>GraphRAG</li><li>MCP</li><li>Vue 3</li></ul>
-          </a>
-        </article>
       </div>
+    </section>
+
+    <section id="side-projects" class="home-section projects-section" aria-labelledby="side-project-title">
+      <div class="section-heading"><h2 id="side-project-title">SIDE PROJECT</h2></div>
+      <article class="side-project-card">
+        <a class="side-project-visual" href="projects/graphrag/" aria-label="투자 비서 Agent 상세 보기">
+          <img src="assets/media/request-flow.png" width="1680" height="1050" loading="lazy" alt="투자 비서 Agent의 실제 채팅과 요청 흐름 화면">
+        </a>
+        <div class="side-project-copy">
+          <p class="case-period">개인 개발 · 금융 리서치</p>
+          <h3><a href="projects/graphrag/">투자 비서 Agent</a></h3>
+          <p class="side-project-summary">기업 지분·공시·시세를 한 질문으로 조회하고, 답변의 출처까지 따라갈 수 있는 채팅 도구입니다.</p>
+          <p>투자 정보를 확인하며 사업보고서와 시세 화면을 오가던 과정을 줄이려고 만들었습니다. Neo4j에서 기업 간 출자 관계를 찾고, DART·KRX MCP로 배당과 시세를 조회합니다. 데모에서 답변과 함께 모델이 선택한 도구, 단계별 시간, 가드레일 판정을 볼 수 있습니다.</p>
+          <ul class="tags" aria-label="주요 기술"><li>Python</li><li>FastAPI</li><li>Neo4j</li><li>DeepSeek</li><li>MCP</li><li>Vue 3</li></ul>
+          <div class="actions">
+            <a class="button primary" href="demos/graphrag/">실행 데모 <span aria-hidden="true">↗</span></a>
+            <a class="button" href="projects/graphrag/">프로젝트 상세</a>
+            <a class="text-link" href="https://github.com/Daniel0915/rag-company-report-py">GitHub ↗</a>
+          </div>
+        </div>
+      </article>
     </section>
 
     <section id="credentials" class="home-section" aria-labelledby="credentials-title">

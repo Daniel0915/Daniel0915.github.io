@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="agent-detail">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +15,7 @@
     <div class="header-inner">
       <a class="wordmark" href="../../">김도형 <span>Backend Engineer</span></a>
       <nav class="header-nav" aria-label="탐색">
-        <a href="../../#projects">프로젝트 목록</a>
+        <a href="../../#side-projects">사이드 프로젝트</a>
         <a href="../../demos/graphrag/">별도 실행 데모 ↗</a>
         <a href="https://github.com/Daniel0915/rag-company-report-py">GitHub ↗</a>
       </nav>
@@ -26,8 +26,7 @@
       <p>이 페이지에서</p>
       <a href="#overview" aria-current="location">개요</a>
       <a href="#demo">실행 데모</a>
-      <a href="#features">주요 기능</a>
-      <a href="#architecture">시스템 설계</a>
+      <a href="#architecture">요청 Flow Chart</a>
       <a href="#evaluation">문제 해결과 평가</a>
       <a href="#decisions">기여와 기술</a>
     </nav>
@@ -35,21 +34,13 @@
       <header class="project-hero" id="overview">
         <p class="eyebrow">개인 사이드 프로젝트 · 금융 리서치</p>
         <h1>투자 비서 Agent</h1>
-        <p class="lead">기업 지분·공시·시세를 한 채팅에서 조회하고, 답이 어떤 자료와 계산에서 나왔는지 확인하는 도구입니다.</p>
+        <p class="lead" id="problem">사업보고서와 시세 화면을 오가며 기업 정보를 확인하는 과정을 줄이려고 만들었습니다. 채팅에서 기업 관계와 시장 데이터를 조회하고 답변의 기준일과 공시 접수번호를 확인할 수 있습니다.</p>
         <ul class="tags" aria-label="핵심 기술"><li>GraphRAG</li><li>Tool Calling</li><li>MCP</li><li>Guardrails</li><li>Eval</li></ul>
         <div class="actions">
           <a class="button primary" href="#demo">질문으로 체험하기 <span aria-hidden="true">↓</span></a>
           <a class="button" href="https://github.com/Daniel0915/rag-company-report-py">소스 코드 ↗</a>
         </div>
       </header>
-
-      <section id="problem" class="project-section" aria-labelledby="problem-title">
-        <div class="section-heading"><h2 id="problem-title">왜 만들었나</h2></div>
-        <div class="prose">
-          <p>투자 정보를 확인할 때는 사업보고서에서 지분 관계를 찾고, 시세와 배당은 별도 화면에서 다시 확인해야 했습니다. 같은 회사의 지분율도 보고서의 기준일이나 주식 종류에 따라 달라집니다.</p>
-          <p>질문 하나로 필요한 자료를 찾아보되, 답변의 기준일과 공시 접수번호를 확인할 수 있게 했습니다. 채팅 옆 요청 흐름에는 어떤 검색·조회·계산을 수행했는지 보여줍니다.</p>
-        </div>
-      </section>
 
       <section id="demo" class="project-section" aria-labelledby="demo-title">
         <div class="section-heading">
@@ -60,115 +51,54 @@
           <div class="inline-demo-bar"><span>채팅과 도구 호출 기록</span><a class="text-link" href="../../demos/graphrag/" target="_blank" rel="noopener">전체 화면 ↗</a></div>
           <iframe src="../../demos/graphrag/?embed=1" title="투자 비서 Agent 대화형 실행 데모" loading="lazy" data-demo-frame></iframe>
         </div>
-        <div class="media-grid" id="screens">
+        <div id="screens" class="media-grid">
           <figure class="media-card">
-            <video controls playsinline preload="metadata" poster="../../assets/media/request-flow.png" aria-label="실제 앱의 요청 흐름 시연">
-              <source src="../../assets/media/request-flow.mp4" type="video/mp4">
-              <a href="../../assets/media/request-flow.mp4">요청 흐름 영상 다운로드</a>
-            </video>
-            <figcaption><strong>요청 흐름 · 실제 시연</strong>모델, 도구, 외부 API 호출 순서를 화면에서 확인합니다.</figcaption>
-          </figure>
-          <figure class="media-card">
-            <video controls playsinline preload="metadata" poster="../../assets/media/request-flow.png" aria-label="DART와 시세 MCP 도구 실제 호출 영상">
+            <video controls playsinline preload="none" poster="../../assets/media/request-flow.png" aria-label="DART와 KRX MCP 호출 시연">
               <source src="../../assets/media/agent-mcp.mp4" type="video/mp4">
-              <a href="../../assets/media/agent-mcp.mp4">외부 도구 영상 다운로드</a>
             </video>
-            <figcaption><strong>외부 도구 호출 · 실제 시연</strong>DeepSeek 에이전트가 배당과 시세 질문에 DART와 KRX 시세 MCP를 호출합니다.</figcaption>
+            <figcaption><strong>시세·배당 조회 시연</strong>한 질문에 KRX 시세와 DART 배당을 각각 조회합니다.</figcaption>
           </figure>
-          <figure class="media-card">
-            <video controls playsinline preload="metadata" aria-label="에이전트의 도구 선택 실제 시연">
-              <source src="../../assets/media/tool-calling.mp4" type="video/mp4">
-              <a href="../../assets/media/tool-calling.mp4">도구 호출 영상 다운로드</a>
-            </video>
-            <figcaption><strong>Tool Calling · 실제 시연</strong>질문의 의도에 맞춰 조회·계산 도구를 선택하는 과정을 확인합니다.</figcaption>
-          </figure>
-          <figure class="media-card">
-            <video controls playsinline preload="metadata" aria-label="가드레일 실제 시연">
-              <source src="../../assets/media/guardrails.mp4" type="video/mp4">
-              <a href="../../assets/media/guardrails.mp4">가드레일 영상 다운로드</a>
-            </video>
-            <figcaption><strong>가드레일 · 실제 시연</strong>입력 판정과 답변에서 근거를 확인해야 하는 수치를 점검합니다.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section id="features" class="project-section" aria-labelledby="features-title">
-        <div class="section-heading"><h2 id="features-title">주요 기능</h2><p>질문에 따라 공시 문단, 기업 관계, 시세처럼 다른 종류의 데이터를 가져옵니다.</p></div>
-        <div class="feature-grid">
-          <article class="feature-card">
-            <h3>공시 출처를 붙이는 검색</h3>
-            <p>사업보고서와 뉴스를 주제별 조각으로 나눠 저장합니다. 질문과 의미가 가까운 조각을 찾아 답변에 넣고, 공시명·접수번호·목차나 뉴스 링크를 남깁니다.</p>
-          </article>
-          <article class="feature-card">
-            <h3>기업 간 관계를 조회하는 GraphRAG</h3>
-            <p>기업을 점, 출자나 계열 소속을 연결선으로 저장합니다. 그래서 문서 한 곳에서 찾기 어려운 여러 단계의 지분 연결이나 순환출자를 조회할 수 있습니다.</p>
-            <p class="example">실행 예시 · 삼성전자가 경영참여 목적으로 출자한 회사 102개사 · 2025.12.31 기준</p>
-          </article>
-          <article class="feature-card">
-            <h3>도구를 조합해 자료 조회와 계산</h3>
-            <p>복합 질문에 답할 때 DeepSeek가 필요한 도구를 골라 순서대로 실행합니다. 계산은 조회된 원래 숫자를 계산기 도구에 넘깁니다.</p>
-            <p class="example">실행 예시 · 현대차의 2024·2025년 연결 영업이익 조회 → 계산기로 증감률 −19.47% 산출</p>
-          </article>
-          <article class="feature-card">
-            <h3>MCP로 시세와 배당을 한 번에</h3>
-            <p>MCP는 에이전트와 외부 도구를 연결하는 규격입니다. 시세는 KRX, 배당은 DART MCP로 각각 조회해 한 답변에 담습니다.</p>
-            <p class="example">실행 예시 · 삼성전자 2026.11.20 종가 180,900원 · 2025년 보통주 주당 현금배당금 1,668원</p>
-          </article>
-          <article class="feature-card">
-            <h3>입력과 답변을 검사하는 가드레일</h3>
-            <p>투자 권유 요청을 분류하고, 모델에는 사실만 답하도록 제약을 더합니다. 응답 단계에서는 근거 자료에서 확인되지 않는 수치를 표시하고 민감한 값을 가립니다.</p>
-            <p class="example">실행 예시 · 매수 추천 요청 → 투자 권유 감지 → 사실 조회 범위와 투자 안내 표시</p>
-          </article>
-          <article class="feature-card">
-            <h3>같은 질문으로 변경 전후를 평가</h3>
-            <p>정답셋에 기대 답변, 필요한 사실, 근거 구간과 기대 도구를 기록했습니다. 규칙 검사와 Opus 채점으로 어떤 문항에서 답이 달라졌는지 확인합니다.</p>
-          </article>
-        </div>
-        <div class="media-grid">
           <figure class="media-card">
             <button type="button" data-zoom aria-label="공시 답변과 근거 화면 확대">
-              <img src="../../assets/media/disclosure.png" width="1280" height="1178" loading="lazy" alt="공시 문단의 출처를 답변 아래에서 확인하는 투자 비서 Agent 화면">
+              <img src="../../assets/media/disclosure.png" width="1280" height="1178" loading="lazy" alt="공시 문단을 바탕으로 답변과 출처를 함께 보여 주는 실제 화면">
             </button>
-            <figcaption><strong>공시 답변과 근거</strong>질문에 답하고 원문을 확인할 수 있는 공시 출처를 표시합니다.</figcaption>
-          </figure>
-          <figure class="media-card">
-            <button type="button" data-zoom aria-label="뉴스 출처 화면 확대">
-              <img src="../../assets/media/news-sources.png" width="1280" height="1297" loading="lazy" alt="기업 관련 뉴스의 제목과 출처를 표시한 실제 답변 화면">
-            </button>
-            <figcaption><strong>뉴스 답변과 출처</strong>공시 외에 답변이 참고한 뉴스 기사를 확인할 수 있습니다.</figcaption>
-          </figure>
-          <figure class="media-card">
-            <video controls playsinline preload="metadata" aria-label="공시 검색 실제 시연">
-              <source src="../../assets/media/rag.mp4" type="video/mp4">
-              <a href="../../assets/media/rag.mp4">공시 검색 영상 다운로드</a>
-            </video>
-            <figcaption><strong>공시 벡터 검색 · 실제 시연</strong>사업보고서의 위험 요인을 찾아 근거와 함께 답합니다.</figcaption>
+            <figcaption><strong>답변의 출처</strong>공시명, 접수번호, 해당 목차를 표시합니다.</figcaption>
           </figure>
         </div>
+        <p class="note"><a class="text-link" href="../../demos/graphrag/#videos">실제 앱 시연 영상 모두 보기 ↗</a></p>
       </section>
 
       <section id="architecture" class="project-section" aria-labelledby="architecture-title">
-        <div class="section-heading"><h2 id="architecture-title">시스템 설계</h2><p>공시를 미리 수집하고, 질문이 들어오면 이미 저장한 자료와 외부 도구를 필요한 만큼 조회합니다.</p></div>
-        <div class="diagram-grid">
-          <article class="diagram-card">
-            <h3>데이터를 준비하는 흐름</h3>
-            <ol class="flow-list">
-              <li>OpenDART · 네이버 뉴스<small>공시 본문과 관련 기사 수집</small></li>
-              <li>본문 분할 · 사업보고서 표 분리<small>문단 검색용 조각과 관계 추출용 표 생성</small></li>
-              <li>Ollama 임베딩 · 원문 표 대조<small>검색 색인과 검증된 출자·계열 관계 생성</small></li>
-              <li>Neo4j<small>벡터 인덱스와 관계 그래프 저장</small></li>
-            </ol>
-          </article>
-          <article class="diagram-card">
-            <h3>질문에 답하는 흐름</h3>
-            <ol class="flow-list">
-              <li>Vue 채팅 → FastAPI<small>기업 코드와 질문 수신 · 입력 검사</small></li>
-              <li>DeepSeek가 도구 선택<small>공시 검색, 관계 조회, 재무 조회, 계산 등을 조합</small></li>
-              <li>Neo4j · 외부 MCP<small>문단과 기업 관계, OpenDART 공시 및 시장 데이터 확인</small></li>
-              <li>답변 검사 → SSE 전송<small>검사한 답과 단계별 이벤트를 채팅과 요청 흐름에 전달</small></li>
-            </ol>
-          </article>
+        <div class="section-heading">
+          <h2 id="architecture-title">요청 Flow Chart</h2>
+          <p>질문을 받는 순간부터 채팅에 답이 표시되기까지의 DeepSeek 에이전트 경로입니다.</p>
         </div>
+        <figure class="request-flow" aria-label="투자 비서 Agent 요청 순서">
+          <ol class="request-flow-steps">
+            <li>
+              <div class="request-node"><strong>채팅 요청</strong><small>질문·기업 코드 → FastAPI</small></div>
+            </li>
+            <li>
+              <div class="request-node"><strong>질문 검사</strong><small>입력 가드레일 통과 시 모델 호출</small></div>
+              <aside class="request-branch request-branch-block"><strong>차단 대상</strong><small>안내 응답을 보내고 종료</small></aside>
+            </li>
+            <li>
+              <div class="request-node request-node-model"><strong>DeepSeek</strong><small>도구 선택 또는 최종 답변</small></div>
+              <aside class="request-branch request-branch-tools">
+                <strong>도구 요청 ↔ 결과 반환</strong>
+                <small>Neo4j 공시·지분 검색<br>DART·KRX MCP 및 계산기</small>
+              </aside>
+            </li>
+            <li>
+              <div class="request-node"><strong>답변 검사</strong><small>근거 없는 수치 표시·투자 안내</small></div>
+            </li>
+            <li>
+              <div class="request-node"><strong>채팅 응답</strong><small>SSE로 실행 단계와 최종 응답 전송</small></div>
+            </li>
+          </ol>
+          <figcaption><span>도구 결과는 모델에 돌아가며, 모델은 추가 조회가 필요한지 판단합니다.</span><a class="text-link" href="agent-request-flow.html">크게 보기 · 구현 코드 ↗</a></figcaption>
+        </figure>
+        <p class="note">공시와 뉴스는 미리 수집해 Neo4j에 검색용으로 색인합니다. 기업 간 관계는 최신 사업보고서 표를 원문과 대조해 저장합니다.</p>
         <article class="diagram-card">
           <h3>Neo4j에 저장하는 관계</h3>
           <table class="graph-table">
@@ -182,29 +112,13 @@
           <p>22개 워치리스트 기업의 최신 사업보고서에서 출자 관계 1,491개와 계열 관계 3,435개를 추출했습니다.</p>
         </article>
         <p class="note"><a class="text-link" href="https://github.com/Daniel0915/rag-company-report-py/blob/main/docs/architecture.md">상세 아키텍처 문서 ↗</a></p>
-        <div class="media-grid">
-          <figure class="media-card">
-            <button type="button" data-zoom aria-label="관리자 화면 확대">
-              <img src="../../assets/media/admin.png" width="1440" height="900" loading="lazy" alt="공시와 뉴스 수집 및 저장 데이터 조회를 수행하는 실제 관리자 화면">
-            </button>
-            <figcaption><strong>수집과 저장 데이터 확인</strong>관리자 화면에서 공시·뉴스 수집과 저장 데이터를 확인합니다.</figcaption>
-          </figure>
-          <figure class="media-card">
-            <button type="button" data-zoom aria-label="뉴스 관리자 화면 확대">
-              <img src="../../assets/media/news-admin.png" loading="lazy" alt="저장된 뉴스 문서의 목록과 내용을 열어 본 실제 관리자 화면">
-            </button>
-            <figcaption><strong>수집된 뉴스 점검</strong>기사 단위의 저장 결과를 확인하는 관리자 화면입니다.</figcaption>
-          </figure>
-        </div>
       </section>
 
       <section id="evaluation" class="project-section" aria-labelledby="evaluation-title">
         <div class="section-heading"><h2 id="evaluation-title">문제 해결과 평가</h2></div>
-        <ul class="challenge-list">
-          <li><h3>관련 문단을 찾아도 출자 경로가 이어지지 않았습니다</h3><p>사업보고서 표에서 기업 이름과 기말잔액 칸을 검증한 뒤 그래프에 저장했습니다. 그래프를 붙인 뒤 동일한 관계 질문의 정답이 5개에서 8개로 늘었습니다.</p></li>
-          <li><h3>작년 질문에 최신 지분으로 답하는 경우가 있었습니다</h3><p>프롬프트에 과거 공시를 검색하라고 적었는데도 그래프를 먼저 호출했습니다. 도구에서 질문 연도와 그래프 기준일을 비교해 실행을 거절하고 원문 공시 검색으로 넘기도록 바꿨습니다.</p></li>
-          <li><h3>도구 호출 결과를 화면에서 검증하기 어려웠습니다</h3><p>모델·검색·MCP·가드레일 단계의 시작과 종료를 SSE 이벤트로 전송합니다. 채팅 옆 요청 흐름에서 진행 순서, 소요 시간, 단계별 상세를 열어 볼 수 있습니다.</p></li>
-        </ul>
+        <div class="prose">
+          <p>과거 연도 질문에 최신 지분율을 답하는 사례가 있었습니다. 질문 연도가 그래프 기준일보다 이르면 관계 조회를 중단하고 당시 공시를 검색하도록 바꿨습니다.</p>
+        </div>
         <h3 class="evaluation-title">72문항 최종 평가</h3>
         <p class="note">2026.12.01 · DeepSeek 에이전트 · 외부 MCP 사용 · Claude Opus 채점 · 실행 <code>20261201-151857</code> · 대상 커밋 <code>b97a696</code></p>
         <div class="metrics">
@@ -213,14 +127,6 @@
           <article class="metric regression"><h3>기존 질문</h3><strong>48/64 → 44/64</strong><p>허용 감소 2문항을 넘었습니다. 과거 공시의 상세표 검색 개선이 남았습니다.</p></article>
         </div>
         <p class="note">데모의 Eval 카드는 12월 2일 단일 응답에 대해 필수 문구와 기대 도구 사용 여부를 확인한 결과입니다. <a class="text-link" href="https://github.com/Daniel0915/rag-company-report-py/blob/main/docs/rag-quality-history.md">평가와 수정 이력 ↗</a></p>
-        <div class="media-grid">
-          <figure class="media-card">
-            <button type="button" data-zoom aria-label="평가 실행 화면 확대">
-              <img src="../../assets/media/evaluation.png" width="1110" height="736" loading="lazy" alt="가드레일 점검과 답변 평가를 비교한 실제 터미널 화면">
-            </button>
-            <figcaption><strong>평가 터미널</strong>가드레일 검사와 답변 비교 화면입니다. 72문항 최종 수치는 위 표에 표시했습니다.</figcaption>
-          </figure>
-        </div>
       </section>
 
       <section id="decisions" class="project-section" aria-labelledby="decisions-title">
@@ -239,11 +145,7 @@
         </div>
         <p class="note"><a class="text-link" href="https://github.com/Daniel0915/rag-company-report">Java 원형 저장소 ↗</a> · <a class="text-link" href="https://github.com/Daniel0915/rag-company-report-py">Python 확장 저장소 ↗</a></p>
       </section>
-      <nav class="case-navigation" aria-label="다른 프로젝트">
-        <a href="../platform-operations/"><span>이전 프로젝트</span>플랫폼 API·백오피스·배치 운영</a>
-        <a href="../../#projects"><span>포트폴리오</span>← 프로젝트 목록</a>
-      </nav>
-      <footer class="site-footer"><a href="../../#projects">← 포트폴리오</a><a href="../../demos/graphrag/">전체 화면 데모 ↗</a></footer>
+      <footer class="site-footer"><a href="../../#side-projects">← SIDE PROJECT</a><a href="../../demos/graphrag/">전체 화면 데모 ↗</a></footer>
     </main>
   </div>
   <dialog class="media-dialog" id="image-viewer" aria-labelledby="image-viewer-caption">

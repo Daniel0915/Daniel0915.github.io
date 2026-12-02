@@ -41,13 +41,23 @@ if (viewer && typeof viewer.showModal === "function") {
 const demoFrame = document.querySelector("[data-demo-frame]");
 if (demoFrame && "ResizeObserver" in window) {
   let demoObserver;
+  const initialHash = window.location.hash;
+  let firstFit = true;
   const fitDemo = () => {
     demoObserver?.disconnect();
     const demoApp = demoFrame.contentDocument?.getElementById("app");
     if (!demoApp) return;
     demoObserver = new ResizeObserver(() => {
       const height = Math.ceil(demoApp.getBoundingClientRect().height);
-      if (height > 0) demoFrame.style.height = height + "px";
+      if (height <= 0) return;
+      demoFrame.style.height = height + "px";
+      if (!firstFit) return;
+      firstFit = false;
+      // A direct link below the demo can land before its final height is known.
+      const anchor = window.location.hash === initialHash && document.getElementById(initialHash.slice(1));
+      if (anchor && (demoFrame.compareDocumentPosition(anchor) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+        anchor.scrollIntoView({ block: "start", behavior: "instant" });
+      }
     });
     demoObserver.observe(demoApp);
   };
