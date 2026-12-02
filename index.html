@@ -15,12 +15,12 @@
     <div class="header-inner">
       <a class="wordmark" href="#intro">김도형 <span>Backend Engineer</span></a>
       <nav class="header-nav" aria-label="목차" data-section-nav>
-        <a href="#about">소개</a>
-        <a href="#skills">기술</a>
-        <a href="#experience">경력</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
         <a href="#projects">PROJECT</a>
         <a href="#side-projects">SIDE PROJECT</a>
-        <a href="#credentials">배경</a>
+        <a href="#credentials">Background</a>
         <a href="https://github.com/Daniel0915">GitHub ↗</a>
       </nav>
     </div>
@@ -45,7 +45,7 @@
     </header>
 
     <section id="about" class="home-section" aria-labelledby="about-title">
-      <div class="section-heading"><h2 id="about-title">소개</h2></div>
+      <div class="section-heading"><h2 id="about-title">About</h2></div>
       <div class="prose">
         <p>공정 모니터링과 모바일 서비스에서 QA를 경험한 뒤 백엔드 개발로 옮겼습니다. 개발할 때는 정상 응답과 함께 실패 시 데이터 상태, 여러 서버에서의 중복 실행, 운영 중 재처리 방법까지 확인합니다.</p>
         <p>현재는 레거시 ASP·ERP 업무를 Java API로 전환하며 외부 시스템과의 연동, 요청·응답 규격, 역할과 조직에 따른 접근 정책을 구현하고 있습니다. 투자 비서 Agent에도 같은 방식으로 출처 검증, 실패 시 처리 경로, 평가 기준을 넣었습니다.</p>
@@ -53,40 +53,53 @@
     </section>
 
     <section id="skills" class="home-section" aria-labelledby="skills-title">
-      <div class="section-heading"><h2 id="skills-title">기술</h2></div>
+      <div class="section-heading"><h2 id="skills-title">Skills</h2></div>
       <dl class="skill-list">
-        <div><dt>Backend</dt><dd><ul class="tags"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JPA</li><li>MyBatis</li></ul></dd></div>
-        <div><dt>Database</dt><dd><ul class="tags"><li>MySQL</li><li>MS SQL Server</li><li>Neo4j</li></ul></dd></div>
+        <div><dt>Backend</dt><dd><ul class="tags"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JPA</li><li>MyBatis</li><li>Spring AI</li></ul></dd></div>
+        <div><dt>Database</dt><dd><ul class="tags"><li>MySQL</li><li>MS SQL Server</li><li>Neo4j</li><li>Neo4j Vector Store</li></ul></dd></div>
         <div><dt>Messaging</dt><dd><ul class="tags"><li>Kafka</li><li>Redis Pub/Sub</li><li>Long Polling</li><li>SSE</li></ul></dd></div>
-        <div><dt>API·Test</dt><dd><ul class="tags"><li>Swagger/OpenAPI</li><li>JUnit</li><li>Mockito</li></ul></dd></div>
-        <div><dt>개발·운영</dt><dd><ul class="tags"><li>Git</li><li>GitLab CI/CD</li><li>Docker</li><li>Scouter</li><li>Slack</li></ul></dd></div>
-        <div><dt>인증</dt><dd><ul class="tags"><li>OAuth2 소셜 로그인</li><li>JWT</li><li>Redis Refresh Token</li><li>RSA</li><li>HMAC</li></ul></dd></div>
-        <div><dt>개인 프로젝트</dt><dd><ul class="tags"><li>Spring AI</li><li>Neo4j Vector Store</li><li>Ollama</li><li>Vue 3</li><li>TypeScript</li></ul></dd></div>
+        <div><dt>API &amp; Testing</dt><dd><ul class="tags"><li>Swagger/OpenAPI</li><li>JUnit</li><li>Mockito</li></ul></dd></div>
+        <div><dt>Development &amp; Operations</dt><dd><ul class="tags"><li>Git</li><li>GitLab CI/CD</li><li>Docker</li><li>Scouter</li><li>Slack</li><li>Claude</li><li>Ollama</li></ul></dd></div>
+        <div><dt>Authentication</dt><dd><ul class="tags"><li>OAuth2 소셜 로그인</li><li>JWT</li><li>Redis Refresh Token</li><li>RSA</li><li>HMAC</li></ul></dd></div>
+        <div><dt>Frontend</dt><dd><ul class="tags"><li>Vue 3</li><li>TypeScript</li></ul></dd></div>
       </dl>
     </section>
 
     <section id="experience" class="home-section" aria-labelledby="experience-title">
-      <div class="section-heading"><h2 id="experience-title">경력</h2></div>
+      <div class="section-heading"><h2 id="experience-title">Experience</h2></div>
       <ol class="career-timeline">
         <li class="career-entry" id="career-educo">
           <p class="career-period"><time datetime="2022-11">2022.11</time> – 현재</p>
           <h3>동화세상에듀코</h3>
           <p class="career-role">백엔드 개발자 · 상상코칭 교육 플랫폼</p>
-          <p>ERP API 전환과 회원·인증, 결제, 채팅·알림, 관리자 통계 및 배치를 개발·운영했습니다. 결제 승인 후 주문 저장 실패를 복구하고 Kafka 대량 발송을 개선했습니다.</p>
+          <ul class="career-bullets">
+            <li>레거시 ERP의 Java API 전환</li>
+            <li>회원·인증, 결제, 채팅·알림, 관리자 통계 및 배치 개발·운영</li>
+            <li>결제 승인 후 주문 저장 실패 시 자동 취소 처리 개선</li>
+            <li>Kafka 대량 푸시 중복 발송 원인 분석 및 처리 경로 개선</li>
+          </ul>
           <ul class="tags" aria-label="사용 기술"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JPA</li><li>MyBatis</li><li>MySQL</li><li>MS SQL Server</li><li>Redis</li><li>Kafka</li><li>SSE</li><li>Scouter</li><li>Slack</li></ul>
         </li>
         <li class="career-entry" id="career-goodoc">
           <p class="career-period"><time datetime="2021-12">2021.12</time> – <time datetime="2022-04">2022.04</time></p>
           <h3>굿닥</h3>
           <p class="career-role">QA 엔지니어 · 모바일 서비스</p>
-          <p>비대면 진료·병원 찾기·스토어를 검증하고 회원 통합과 본인인증 전환을 테스트했습니다. 반복 테스트를 자동화해 테스트 커버리지를 약 10% 이상 확대했습니다.</p>
+          <ul class="career-bullets">
+            <li>비대면 진료·병원 찾기·스토어 서비스 품질 검증</li>
+            <li>회원 통합과 본인인증 전환 시나리오 테스트</li>
+            <li>Appium으로 반복 테스트를 자동화해 테스트 커버리지 약 10% 이상 확대</li>
+          </ul>
           <ul class="tags" aria-label="사용 기술"><li>Java</li><li>Appium</li></ul>
         </li>
         <li class="career-entry" id="career-hanwha">
           <p class="career-period"><time datetime="2019-03">2019.03</time> – <time datetime="2021-12">2021.12</time></p>
           <h3>한화에너지 컨버전스</h3>
           <p class="career-role">품질관리 · 공정 자동화 시스템</p>
-          <p>공정 데이터, 제어, 알람의 정상·예외 동작을 검증했습니다. 테스트 케이스를 15% 이상 보강하고 출하 검사 불량률을 3,554ppm에서 2,366ppm으로 줄이는 데 기여했습니다.</p>
+          <ul class="career-bullets">
+            <li>공정 데이터, 제어, 알람의 정상·예외 동작 검증</li>
+            <li>테스트 케이스 15% 이상 보강</li>
+            <li>출하 검사 불량률을 3,554ppm에서 2,366ppm으로 줄이는 데 기여</li>
+          </ul>
           <ul class="tags" aria-label="사용 기술"><li>Oracle SQL</li><li>Siemens S7 PLC</li><li>WinCC OA</li></ul>
         </li>
       </ol>
@@ -163,11 +176,11 @@
     </section>
 
     <section id="credentials" class="home-section" aria-labelledby="credentials-title">
-      <div class="section-heading"><h2 id="credentials-title">자격 · 학력 · 병역</h2></div>
+      <div class="section-heading"><h2 id="credentials-title">Background</h2></div>
       <dl class="skill-list">
-        <div><dt>자격</dt><dd>증권투자권유대행인 · SW 테스트 전문가(CSTS)</dd></div>
-        <div><dt>학력</dt><dd>영남대학교 기계시스템 전공 학사</dd></div>
-        <div><dt>병역</dt><dd>육군 병장 만기전역</dd></div>
+        <div><dt>Certifications</dt><dd>증권투자권유대행인 · SW 테스트 전문가(CSTS)</dd></div>
+        <div><dt>Education</dt><dd>영남대학교 기계시스템 전공 학사</dd></div>
+        <div><dt>Military Service</dt><dd>육군 병장 만기전역</dd></div>
       </dl>
     </section>
 

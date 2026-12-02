@@ -43,6 +43,9 @@ a.button.primary:hover { background: var(--accent); }
 .career-entry h3 { margin-top: .23rem; font-size: 1.12rem; }
 .career-entry > p:not(.career-period) { margin-top: .25rem; color: var(--body-ink); font-size: .94rem; }
 .career-entry .career-role { font-weight: 640; }
+.career-bullets { display: grid; gap: .22rem; margin: .4rem 0 0; padding-left: 1.16rem; color: var(--body-ink); font-size: .94rem; }
+.career-bullets li { word-break: keep-all; overflow-wrap: anywhere; }
+.career-bullets li::marker { color: var(--accent); }
 .career-entry .tags { margin-top: .55rem; }
 
 .home-section.projects-section { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
