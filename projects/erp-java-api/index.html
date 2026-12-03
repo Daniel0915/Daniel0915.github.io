@@ -25,7 +25,7 @@
       <p>이 페이지에서</p>
       <a href="#overview" aria-current="location">개요</a>
       <a href="#context">배경과 과제</a>
-      <a href="#implementation">담당 업무와 구현</a>
+      <a href="#implementation">담당 업무와 해결 과정</a>
       <a href="#results">결과</a>
       <a href="#stack">사용 기술</a>
     </nav>
@@ -42,28 +42,41 @@
       </header>
       <section class="project-section" id="context" aria-labelledby="context-title">
         <div class="section-heading"><h2 id="context-title">배경과 과제</h2></div>
-        <p class="prose">회원·주문·상품·코치 프로필 기능을 새로운 API로 옮기면서 프론트엔드가 사용할 요청·응답·오류 규격을 정해야 했습니다. 코치 프로필은 요청자의 역할과 조직 관계, 조회 대상을 함께 확인해야 했고 학교 데이터는 다중 서버에서 중복으로 수집될 수 있었습니다.</p>
+        <ul class="case-context-list">
+          <li>레거시 ASP·ERP의 회원·주문·상품·코치 프로필 기능을 Java API로 전환해야 했습니다.</li>
+          <li>프론트엔드와 연동할 요청·응답·오류 규격을 정리해야 했습니다.</li>
+          <li>코치 프로필 조회에는 요청자의 역할·조직 관계와 조회 대상을 함께 확인해야 했습니다.</li>
+          <li>학교 정보 수집은 외부 호출 실패와 다중 서버의 중복 실행에 대응해야 했습니다.</li>
+        </ul>
       </section>
       <section class="project-section" id="implementation" aria-labelledby="implementation-title">
-        <div class="section-heading"><h2 id="implementation-title">담당 업무와 구현</h2></div>
+        <div class="section-heading"><h2 id="implementation-title">담당 업무와 해결 과정</h2></div>
         <ul class="challenge-list">
-          <li><h3>업무 로직과 외부 플랫폼 연결을 분리</h3><p>코치 프로필 등 업무 코드가 외부 플랫폼 호출 구현에 직접 의존하지 않도록 Port 인터페이스를 두었습니다. 공통 응답, 요청값 검증, HTTP 상태, 오류 형식과 OpenAPI 명세를 정리했습니다.</p></li>
-          <li><h3>프로필 조회 권한을 서버에서 검사</h3><p>역할·소속 관계·대상 사용자에 따라 접근 여부를 판정했습니다. 내부 서비스 간 요청은 HTTP 메서드, 경로, 시간, 사용자 정보를 조합한 HMAC 서명으로 검증했습니다.</p></li>
-          <li><h3>수집 실패와 중복 실행 범위 축소</h3><p>학교알리미의 학교·학생·교원 데이터를 기존 값과 비교해 신규·변경 건을 일괄 저장했습니다. 학교급별로 실패를 격리하고 Redis 기반 ShedLock으로 여러 서버의 중복 실행을 막았습니다.</p></li>
+          <li><h3>ERP 업무 영역별 Java API 전환</h3><p>회원·주문·상품·코치 프로필 등 업무 영역을 구분해 기존 ERP 기능을 신규 Java API로 전환하는 개발에 참여했습니다.</p></li>
+          <li><h3>업무 로직과 외부 연동의 연결 지점 분리</h3><p>코치 프로필 업무와 외부 플랫폼 조회, 사용자 권한 확인 로직의 연결 지점을 Port 인터페이스로 분리해 변경 범위를 구분했습니다.</p></li>
+          <li><h3>API 공통 규격 정비</h3><p>공통 응답, 요청값 검증, HTTP 상태·오류 형식과 Swagger/OpenAPI 명세를 정비했습니다.</p></li>
+          <li><h3>프론트엔드 연동 규격 조정</h3><p>API 변경사항을 문서화하고 프론트엔드와 요청·응답 규격을 조정했습니다.</p></li>
+          <li><h3>외부 플랫폼 연결 설정과 테스트</h3><p>외부 플랫폼 API의 연결·응답 대기시간을 환경별로 조정할 수 있도록 설정을 분리하고 JUnit·Mockito 테스트를 작성했습니다.</p></li>
+          <li><h3>학교 정보 수집과 일괄 저장</h3><p>학교알리미의 학교 기본·학생·교원 정보를 수집하고 기존 데이터와 비교해 신규·변경 목록을 일괄 저장했습니다.</p></li>
+          <li><h3>수집 실패 격리와 중복 실행 방지</h3><p>특정 학교급의 외부 API 호출이 실패해도 다음 학교급 처리를 계속하도록 예외를 분리했습니다. 다중 서버의 중복 실행을 막기 위해 Redis 기반 작업 잠금을 적용했습니다.</p></li>
+          <li><h3>프로필 접근정책과 서버 인가</h3><p>요청자의 역할·소속 관계·접근 대상 사용자에 따라 프로필 접근 여부를 서버에서 판정했습니다.</p></li>
+          <li><h3>내부 서비스 요청의 위·변조 검증</h3><p>요청 방식·경로·시간·사용자 정보를 조합한 HMAC 서명을 적용해 내부 서비스 간 요청을 검증했습니다.</p></li>
         </ul>
-        <figure class="case-diagram">
-          <figcaption>외부 플랫폼 조회 흐름</figcaption>
-          <ol>
-          <li><strong>Java API 요청</strong><small>공통 요청 검증</small></li>
-          <li><strong>업무 서비스</strong><small>역할·조직·조회 대상 검사</small></li>
-          <li><strong>Port 인터페이스</strong><small>업무와 연동의 경계</small></li>
-          <li><strong>외부 플랫폼 구현</strong><small>환경별 HTTP 대기시간 적용</small></li>
-          </ol>
+        <figure class="case-diagram erp-archify-diagram">
+          <figcaption>ERP 프로필 API의 Port 기반 의존성 분리</figcaption>
+          <div class="erp-archify-viewport">
+            <iframe src="../../.archify/architecture-erp-profile-port-20261202-232401/erp-profile-port.html" title="ERP 프로필 API의 Port 기반 의존성 분리 구조도" loading="lazy"></iframe>
+          </div>
+          <a class="text-link" href="../../.archify/architecture-erp-profile-port-20261202-232401/erp-profile-port.html" target="_blank" rel="noopener">구조도 크게 보기 ↗</a>
         </figure>
       </section>
       <section class="project-section" id="results" aria-labelledby="results-title">
         <div class="section-heading"><h2 id="results-title">결과</h2></div>
-        <p class="prose">업무 로직과 외부 연동을 분리하고 API의 응답·오류 형식을 공통화했습니다. 외부 플랫폼 HTTP 연결과 응답 대기시간은 환경별로 분리하고 JUnit·Mockito로 연동을 검증했습니다.</p>
+        <ul class="case-context-list">
+          <li>업무 로직과 외부 시스템 연동의 연결 지점을 구분하고 API 응답·오류 형식을 공통화했습니다.</li>
+          <li>학교 정보의 수집·비교·일괄 저장 흐름과 다중 서버 중복 실행 방지 구조를 구현했습니다.</li>
+          <li>역할뿐 아니라 조직 관계와 접근 대상까지 확인하는 서버 중심 접근정책을 적용했습니다.</li>
+        </ul>
       </section>
       <section class="project-section" id="stack" aria-labelledby="stack-title">
         <div class="section-heading"><h2 id="stack-title">사용 기술</h2></div>

@@ -61,7 +61,7 @@
             </div>
           </dl>
           <p>정답셋의 필수 문구와 도구 호출 여부를 확인했습니다.</p>
-          <a href="../../projects/graphrag/#evaluation" :target="embedded ? '_top' : undefined">72문항 종합 평가 보기 →</a>
+          <a href="../../projects/graphrag/#evaluation" :target="embedded ? '_top' : undefined">72문항 평가 결과 보기 →</a>
         </section>
       </div>
       <FlowPanel :key="chatKey" />

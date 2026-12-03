@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ERP 프로필 API의 Port 기반 의존성 분리",
+    "output": ".archify/architecture-erp-profile-port-20261202-232401/erp-profile-port.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "api", "type": "backend", "label": "ERP 프로필 API", "pos": [245, 40], "size": [190, 72] },
+    { "id": "service", "type": "backend", "label": "프로필 업무 처리", "pos": [245, 180], "size": [190, 72] },
+    { "id": "profile_port", "type": "backend", "label": "프로필 조회 Port", "pos": [30, 365], "size": [205, 72] },
+    { "id": "auth_port", "type": "security", "label": "인증·관계 조회 Port", "pos": [455, 365], "size": [210, 72] },
+    { "id": "profile_store", "type": "database", "label": "프로필 데이터 저장", "pos": [245, 705], "size": [190, 72] },
+    { "id": "external", "type": "external", "label": "외부 플랫폼 조회", "sublabel": "연결·응답 timeout 및 테스트", "pos": [15, 530], "size": [235, 85] },
+    { "id": "authorization", "type": "security", "label": "역할·조직 관계 조회", "sublabel": "접근 대상까지 서버에서 판정", "pos": [440, 530], "size": [240, 85] }
+  ],
+  "connections": [
+    { "id": "api_service", "from": "api", "to": "service" },
+    { "id": "service_profile", "from": "service", "to": "profile_port" },
+    { "id": "service_auth", "from": "service", "to": "auth_port" },
+    { "id": "service_store", "from": "service", "to": "profile_store" },
+    { "id": "profile_external", "from": "profile_port", "to": "external" },
+    { "id": "auth_authorization", "from": "auth_port", "to": "authorization" }
+  ]
+}

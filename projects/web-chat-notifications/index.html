@@ -25,7 +25,7 @@
       <p>이 페이지에서</p>
       <a href="#overview" aria-current="location">개요</a>
       <a href="#context">배경과 과제</a>
-      <a href="#implementation">담당 업무와 구현</a>
+      <a href="#implementation">담당 업무와 해결 과정</a>
       <a href="#results">결과</a>
       <a href="#stack">사용 기술</a>
     </nav>
@@ -42,13 +42,21 @@
       </header>
       <section class="project-section" id="context" aria-labelledby="context-title">
         <div class="section-heading"><h2 id="context-title">배경과 과제</h2></div>
-        <p class="prose">상담원이 웹에서도 채팅할 수 있도록 하면서 반복 조회 요청을 줄여야 했습니다. 같은 대화의 사용자들이 서로 다른 서버에 연결될 수 있었고, 브라우저 알림은 여러 탭 가운데 최근 연결을 찾아 종료·재접속까지 처리해야 했습니다.</p>
+        <ul class="case-context-list">
+          <li>모바일 전용 채팅의 상담 제약을 줄이기 위해 웹 채팅을 제공해야 했습니다.</li>
+          <li>주기적인 새 메시지 조회 요청을 줄이고, 서로 다른 서버에 연결된 사용자에게 메시지를 전달해야 했습니다.</li>
+          <li>브라우저 알림에서 여러 브라우저·탭 연결을 구분하고 종료·재접속 상황을 처리해야 했습니다.</li>
+        </ul>
       </section>
       <section class="project-section" id="implementation" aria-labelledby="implementation-title">
-        <div class="section-heading"><h2 id="implementation-title">담당 업무와 구현</h2></div>
+        <div class="section-heading"><h2 id="implementation-title">담당 업무와 해결 과정</h2></div>
         <ul class="challenge-list">
-          <li><h3>메시지가 도착할 때까지 웹 요청 유지</h3><p>Spring DeferredResult 기반 Long Polling으로 응답을 대기시키고, Redis Pub/Sub로 서버 간 채팅 이벤트를 전달했습니다. 정상 응답·시간 초과와 재접속에서 이전 연결을 정리했습니다.</p></li>
-          <li><h3>웹 채팅과 브라우저 알림 연결을 각각 관리</h3><p>SSE 알림 연결은 브라우저 UUID와 탭 ID로 구분하고 최근에 연결된 탭을 알림 대상으로 삼았습니다. heartbeat와 종료 콜백으로 연결을 정리하고 화면에 필요한 식별자·이벤트 명세를 공유했습니다.</p></li>
+          <li><h3>Long Polling 웹 채팅</h3><p>메시지가 도착할 때까지 요청을 유지하는 Long Polling 방식으로 웹 채팅을 구현했습니다.</p></li>
+          <li><h3>서버 간 채팅 이벤트 전달</h3><p>Redis Pub/Sub으로 여러 서버 사이에 채팅 이벤트를 전달했습니다.</p></li>
+          <li><h3>대기 중인 연결 정리</h3><p>응답 대기시간 초과·정상 완료·재접속 상황에 맞춰 남은 연결을 정리했습니다.</p></li>
+          <li><h3>브라우저 알림 연결 구분</h3><p>브라우저 알림에 SSE를 적용하고 브라우저와 탭별 연결을 구분했습니다.</p></li>
+          <li><h3>최근 연결 탭 기준 알림 전달</h3><p>주기적으로 연결을 확인하고 종료 시 자원을 정리했으며, 최근 연결된 탭을 기준으로 알림 수신을 제어했습니다.</p></li>
+          <li><h3>서버·화면 간 이벤트 규격 정리</h3><p>서버와 화면에서 사용하는 연결 식별자·이벤트 규격을 맞추고 API 명세를 작성했습니다.</p></li>
         </ul>
         <figure class="case-diagram">
           <figcaption>서버가 다른 경우의 메시지 전달</figcaption>
@@ -62,7 +70,11 @@
       </section>
       <section class="project-section" id="results" aria-labelledby="results-title">
         <div class="section-heading"><h2 id="results-title">결과</h2></div>
-        <p class="prose">웹에서도 상담이 가능해졌고 여러 서버에 걸쳐 채팅 메시지를 전달할 수 있었습니다. 브라우저 알림은 최근 연결 탭을 기준으로 수신하며 종료된 연결을 정리합니다.</p>
+        <ul class="case-context-list">
+          <li>모바일 중심 채팅을 웹에서도 이용할 수 있도록 확장했습니다.</li>
+          <li>반복 조회를 줄이면서 여러 서버에서 채팅 메시지를 전달할 수 있는 구조를 구현했습니다.</li>
+          <li>여러 브라우저·탭 환경에서 최근 연결 탭으로 알림을 전달하고 종료된 연결을 정리했습니다.</li>
+        </ul>
       </section>
       <section class="project-section" id="stack" aria-labelledby="stack-title">
         <div class="section-heading"><h2 id="stack-title">사용 기술</h2></div>

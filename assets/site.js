@@ -38,6 +38,56 @@ if (viewer && typeof viewer.showModal === "function") {
   viewer.addEventListener("close", () => opener?.focus());
 }
 
+const erpArchifyFrame = document.querySelector(".erp-archify-diagram iframe");
+if (erpArchifyFrame) {
+  const enlargeErpDiagramText = () => {
+    const diagram = erpArchifyFrame.contentDocument;
+    if (!diagram?.querySelector("svg")) return;
+    for (const label of diagram.querySelectorAll("svg text[data-node-label]")) {
+      label.setAttribute("font-size", "18");
+    }
+    for (const detail of diagram.querySelectorAll('svg text[data-detail="context"]')) {
+      detail.setAttribute("font-size", "12");
+    }
+    for (const edge of diagram.querySelectorAll('svg text[class^="t-edge-"]')) {
+      edge.setAttribute("font-size", "11");
+    }
+    erpArchifyFrame.style.height = Math.ceil(diagram.documentElement.scrollHeight) + "px";
+  };
+  erpArchifyFrame.addEventListener("load", enlargeErpDiagramText);
+  window.addEventListener("resize", enlargeErpDiagramText);
+  enlargeErpDiagramText();
+}
+
+const paymentArchifyFrame = document.querySelector(".payment-archify-diagram iframe");
+if (paymentArchifyFrame) {
+  const fitPaymentDiagram = () => {
+    const diagram = paymentArchifyFrame.contentDocument;
+    if (!diagram?.querySelector("svg")) return;
+    for (const label of diagram.querySelectorAll("svg text[data-node-label]")) {
+      label.setAttribute("font-size", "18");
+    }
+    for (const detail of diagram.querySelectorAll('svg text[data-detail="context"]')) {
+      detail.setAttribute("font-size", "12");
+    }
+    for (const group of diagram.querySelectorAll("svg g[data-edge-label]")) {
+      const label = group.querySelector("text");
+      const mask = group.querySelector("rect");
+      if (!label || !mask) continue;
+      label.setAttribute("font-size", "12");
+      const bounds = label.getBBox();
+      mask.setAttribute("x", String(bounds.x - 8));
+      mask.setAttribute("y", String(bounds.y - 4));
+      mask.setAttribute("width", String(bounds.width + 16));
+      mask.setAttribute("height", String(bounds.height + 8));
+    }
+    paymentArchifyFrame.style.height = Math.ceil(diagram.documentElement.scrollHeight) + "px";
+  };
+  paymentArchifyFrame.addEventListener("load", fitPaymentDiagram);
+  window.addEventListener("resize", fitPaymentDiagram);
+  fitPaymentDiagram();
+}
+
 const demoFrame = document.querySelector("[data-demo-frame]");
 if (demoFrame && "ResizeObserver" in window) {
   let demoObserver;

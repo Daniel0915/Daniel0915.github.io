@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "투자 비서 Agent: DeepSeek 요청 경로",
+    "output": ".archify/architecture-graphrag-agent-20261203-094651/graphrag-agent.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Daniel0915/rag-company-report-py.git",
+      "revision": "d1803fd4e5efc5a200bd7df78e7e145f9c779f7e"
+    }
+  },
+  "components": [
+    {
+      "id": "browser",
+      "type": "frontend",
+      "label": "Vue 채팅",
+      "sublabel": "질문·기업 코드 / 흐름 표시",
+      "pos": [
+        40,
+        120
+      ],
+      "size": [
+        170,
+        70
+      ],
+      "sources": [
+        {
+          "path": "frontend/src/api.ts",
+          "line": 219,
+          "end_line": 250
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "FastAPI 스트림",
+      "sublabel": "flow·answer SSE",
+      "pos": [
+        325,
+        120
+      ],
+      "size": [
+        170,
+        70
+      ],
+      "sources": [
+        {
+          "path": "app/routers/company_report.py",
+          "line": 95,
+          "end_line": 119
+        },
+        {
+          "path": "app/routers/company_report.py",
+          "line": 149,
+          "end_line": 160
+        }
+      ]
+    },
+    {
+      "id": "agent",
+      "type": "security",
+      "label": "AgentService",
+      "sublabel": "질문·답변 Guardrails",
+      "pos": [
+        570,
+        120
+      ],
+      "size": [
+        170,
+        70
+      ],
+      "sources": [
+        {
+          "path": "app/agent/service.py",
+          "line": 76,
+          "end_line": 116
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "type": "cloud",
+      "label": "DeepSeek",
+      "sublabel": "도구 선택·최종 답변",
+      "pos": [
+        845,
+        120
+      ],
+      "size": [
+        170,
+        70
+      ],
+      "sources": [
+        {
+          "path": "app/agent/service.py",
+          "line": 52,
+          "end_line": 70
+        },
+        {
+          "path": "app/agent/loop.py",
+          "line": 88,
+          "end_line": 106
+        }
+      ]
+    },
+    {
+      "id": "executor",
+      "type": "backend",
+      "label": "ToolExecutor",
+      "sublabel": "인자 검증·호출 기록",
+      "pos": [
+        1090,
+        120
+      ],
+      "size": [
+        170,
+        70
+      ],
+      "sources": [
+        {
+          "path": "app/agent/loop.py",
+          "line": 88,
+          "end_line": 100
+        },
+        {
+          "path": "app/agent/executor.py",
+          "line": 89,
+          "end_line": 114
+        }
+      ]
+    },
+    {
+      "id": "neo4j",
+      "type": "database",
+      "label": "Neo4j",
+      "sublabel": "기업별 공시·뉴스·관계",
+      "pos": [
+        1090,
+        330
+      ],
+      "size": [
+        170,
+        70
+      ],
+      "sources": [
+        {
+          "path": "app/agent/tools.py",
+          "line": 329,
+          "end_line": 347
+        },
+        {
+          "path": "app/vector/registry.py",
+          "line": 28,
+          "end_line": 43
+        }
+      ]
+    },
+    {
+      "id": "mcp",
+      "type": "messagebus",
+      "label": "외부 MCP 도구",
+      "sublabel": "OpenDART·pykrx",
+      "pos": [
+        1335,
+        120
+      ],
+      "size": [
+        170,
+        70
+      ],
+      "sources": [
+        {
+          "path": "app/agent/service.py",
+          "line": 62,
+          "end_line": 73
+        },
+        {
+          "path": "app/agent/mcp_pool.py",
+          "line": 85,
+          "end_line": 114
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "browser",
+      "to": "api",
+      "label": "POST /chat/stream",
+      "variant": "emphasis"
+    },
+    {
+      "from": "api",
+      "to": "agent",
+      "label": "agent=true",
+      "variant": "emphasis"
+    },
+    {
+      "from": "agent",
+      "to": "model",
+      "label": "Function Calling",
+      "variant": "emphasis"
+    },
+    {
+      "from": "model",
+      "to": "executor",
+      "label": "tool_calls",
+      "variant": "emphasis"
+    },
+    {
+      "from": "executor",
+      "to": "neo4j",
+      "label": "검색·관계 조회"
+    },
+    {
+      "from": "executor",
+      "to": "mcp",
+      "label": "tools/call"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "응답과 실행 기록",
+      "items": [
+        "도구 결과를 모델에 돌려 추가 호출 또는 답변을 결정",
+        "FastAPI가 단계별 flow 이벤트와 최종 answer를 SSE로 전송"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "데이터와 외부 조회",
+      "items": [
+        "공시·뉴스 본문과 기업 관계는 Neo4j에서 조회",
+        "배당·시세 등은 필요할 때 외부 MCP 도구 호출"
+      ]
+    }
+  ]
+}

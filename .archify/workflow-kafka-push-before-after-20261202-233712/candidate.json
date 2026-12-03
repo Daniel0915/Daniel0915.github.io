@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Kafka 대량 Push 처리 구조의 개선 전후",
+    "output": ".archify/workflow-kafka-push-before-after-20261202-233712/kafka-push-before-after.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    { "id": "before", "label": "개선 전", "variant": "exception" },
+    { "id": "after", "label": "개선 후" }
+  ],
+  "nodes": [
+    { "id": "beforePush", "lane": "before", "col": 0, "type": "messagebus", "label": "기존·대량 Push", "sublabel": "같은 처리 경로", "width": 150 },
+    { "id": "sharedConsumer", "lane": "before", "col": 1, "type": "backend", "label": "공유 Consumer", "sublabel": "한 경로에서 처리", "width": 155 },
+    { "id": "perMessageDb", "lane": "before", "col": 2, "type": "database", "label": "메시지별 DB 작업", "sublabel": "조회·변경·발송", "width": 165 },
+    { "id": "delayedPoll", "lane": "before", "col": 3, "type": "backend", "label": "다음 Poll 지연", "sublabel": "처리시간 증가", "width": 150 },
+    { "id": "reassigned", "lane": "before", "col": 4, "type": "messagebus", "label": "작업 재배정", "sublabel": "리밸런싱·재처리", "width": 155 },
+    { "id": "duplicateImpact", "lane": "before", "col": 5, "type": "external", "label": "중복 발송", "sublabel": "채팅 기능에도 영향", "width": 160 },
+    { "id": "bulkPush", "lane": "after", "col": 0, "type": "messagebus", "label": "대량 알림", "sublabel": "기존 Push와 분리", "width": 150 },
+    { "id": "dedicatedTopic", "lane": "after", "col": 1, "type": "messagebus", "label": "전용 Topic", "sublabel": "전용 Consumer Group", "width": 155 },
+    { "id": "batchListener", "lane": "after", "col": 2, "type": "backend", "label": "Batch Listener", "sublabel": "여러 건을 묶어 처리", "width": 165 },
+    { "id": "batchDb", "lane": "after", "col": 3, "type": "database", "label": "DB 일괄 작업", "sublabel": "조회·변경 통합", "width": 150 },
+    { "id": "bulkSend", "lane": "after", "col": 4, "type": "backend", "label": "대량 발송", "sublabel": "즉시·예약 / 개인·단체", "width": 155 },
+    { "id": "verified", "lane": "after", "col": 5, "type": "external", "label": "발송 테스트", "sublabel": "약 5,000건 · 약 20초", "width": 160 }
+  ],
+  "mainPath": ["bulkPush", "dedicatedTopic", "batchListener", "batchDb", "bulkSend", "verified"],
+  "edges": [
+    { "from": "beforePush", "to": "sharedConsumer" },
+    { "from": "sharedConsumer", "to": "perMessageDb" },
+    { "from": "perMessageDb", "to": "delayedPoll" },
+    { "from": "delayedPoll", "to": "reassigned" },
+    { "from": "reassigned", "to": "duplicateImpact" },
+    { "from": "bulkPush", "to": "dedicatedTopic", "variant": "emphasis" },
+    { "from": "dedicatedTopic", "to": "batchListener", "variant": "emphasis" },
+    { "from": "batchListener", "to": "batchDb", "variant": "emphasis" },
+    { "from": "batchDb", "to": "bulkSend", "variant": "emphasis" },
+    { "from": "bulkSend", "to": "verified", "variant": "emphasis" }
+  ],
+  "cards": [
+    { "dot": "rose", "title": "개선 전 장애", "items": ["건별 DB 처리로 Kafka Poll 지연", "작업 재배정 후 중복 발송과 채팅 영향"] },
+    { "dot": "emerald", "title": "개선 후 확인", "items": ["기존 Push는 기존 Topic·Consumer Group 유지", "약 5,000건 테스트에서 약 20초, 재배정·다른 기능 영향 없음"] }
+  ]
+}

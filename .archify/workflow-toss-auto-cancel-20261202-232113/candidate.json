@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "PG 승인 이후 내부 저장 실패 시 자동 취소 흐름",
+    "output": ".archify/workflow-toss-auto-cancel-20261202-232113/toss-auto-cancel.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    { "id": "payment", "label": "결제 승인과 저장" },
+    { "id": "failure", "label": "저장 실패 후 복구", "variant": "exception" }
+  ],
+  "nodes": [
+    { "id": "approved", "lane": "payment", "col": 0, "type": "external", "label": "PG 결제 승인", "width": 150 },
+    { "id": "save", "lane": "payment", "col": 1, "type": "backend", "label": "주문·결제 저장", "width": 180 },
+    { "id": "completed", "lane": "payment", "col": 2, "type": "frontend", "label": "결제 완료 응답", "width": 160 },
+    { "id": "rollback", "lane": "failure", "col": 0, "type": "backend", "label": "내부 롤백", "width": 150 },
+    { "id": "cancelRequest", "lane": "failure", "col": 1, "type": "backend", "label": "자동 취소 요청", "sublabel": "금액·처리 구분", "width": 165 },
+    { "id": "tossCancel", "lane": "failure", "col": 2, "type": "external", "label": "Toss 취소 API", "width": 150 }
+  ],
+  "edges": [
+    { "id": "approvalToSave", "from": "approved", "to": "save" },
+    { "id": "saveSuccess", "from": "save", "to": "completed", "label": "성공", "role": "branch" },
+    { "id": "saveFailed", "from": "save", "to": "rollback", "label": "실패", "role": "error", "variant": "emphasis" },
+    { "id": "rollbackToCancel", "from": "rollback", "to": "cancelRequest", "variant": "emphasis" },
+    { "id": "cancelAtToss", "from": "cancelRequest", "to": "tossCancel", "variant": "emphasis" }
+  ]
+}
