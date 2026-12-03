@@ -1,5 +1,19 @@
 const sectionNav = document.querySelector("[data-section-nav]");
 
+for (const duration of document.querySelectorAll("[data-career-start]")) {
+  const [startYear, startMonth] = duration.dataset.careerStart.split("-").map(Number);
+  const now = new Date();
+  const months = (now.getFullYear() - startYear) * 12 + now.getMonth() + 1 - startMonth;
+  if (months >= 0) {
+    const years = Math.floor(months / 12);
+    const remainingMonths = months % 12;
+    const parts = [];
+    if (years) parts.push(`${years}년`);
+    if (remainingMonths || !years) parts.push(`${Math.max(remainingMonths, 1)}개월`);
+    duration.textContent = `· 약 ${parts.join(" ")}`;
+  }
+}
+
 if (sectionNav && "IntersectionObserver" in window) {
   const links = [...sectionNav.querySelectorAll('a[href^="#"]')];
   const targets = links.map((link) => document.getElementById(link.hash.slice(1))).filter(Boolean);
@@ -86,6 +100,26 @@ if (paymentArchifyFrame) {
   paymentArchifyFrame.addEventListener("load", fitPaymentDiagram);
   window.addEventListener("resize", fitPaymentDiagram);
   fitPaymentDiagram();
+}
+
+for (const frame of document.querySelectorAll(".case-diagram iframe, .agent-archify-diagram iframe")) {
+  const fitHeight = () => {
+    const doc = frame.contentDocument;
+    if (!doc?.body) return;
+    const height = `${Math.ceil(Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight)) + 2}px`;
+    if (frame.style.height !== height) frame.style.height = height;
+  };
+  frame.addEventListener("load", () => {
+    fitHeight();
+    frame.contentDocument?.fonts?.ready.then(fitHeight);
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(fitHeight);
+      observer.observe(frame.contentDocument.documentElement);
+      observer.observe(frame.contentDocument.body);
+    }
+  });
+  window.addEventListener("resize", fitHeight);
+  if (frame.contentDocument?.readyState === "complete") fitHeight();
 }
 
 const demoFrame = document.querySelector("[data-demo-frame]");

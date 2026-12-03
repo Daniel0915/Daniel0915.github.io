@@ -44,8 +44,8 @@
         <div class="section-heading"><h2 id="context-title">배경과 과제</h2></div>
         <ul class="case-context-list">
           <li>교육·과외 매칭 플랫폼의 회원·상담·코치 기능과 기간별 활동·채팅 응답 현황을 보는 백오피스가 필요했습니다.</li>
-          <li>예약 Push, 발송 실패 건 재처리, 채팅 응답 집계, 휴면·탈퇴 회원 개인정보 처리를 자동화해야 했습니다.</li>
-          <li>대량 Push를 건별 DB 작업으로 처리해 다음 Kafka Poll이 지연됐고, 작업 재배정으로 중복 발송과 채팅 장애가 발생했습니다.</li>
+          <li>예약 푸시, 발송 실패 건 재처리, 채팅 응답 집계, 휴면·탈퇴 회원 개인정보 처리를 자동화해야 했습니다.</li>
+          <li>대량 푸시를 건별 DB 작업으로 처리해 다음 Kafka 폴링이 지연됐고, 작업 재배정으로 중복 발송과 채팅 장애가 발생했습니다.</li>
         </ul>
       </section>
       <section class="project-section" id="implementation" aria-labelledby="implementation-title">
@@ -55,15 +55,16 @@
           <li><h3>운영 통계와 엑셀 다운로드</h3><p>관리자 기간별 통계, 채팅 건수·응답 현황·최초 응답시간 조회와 엑셀 다운로드를 구현했습니다.</p></li>
           <li><h3>조회 날짜 경계 보완</h3><p>조회 종료일의 날짜 경계를 수정해 해당 날짜의 데이터가 빠지는 문제를 개선했습니다.</p></li>
           <li><h3>채팅 응답 집계 배치</h3><p>채팅 응답 상세 집계 배치와 실패 메일 알림을 구현·개선했습니다.</p></li>
-          <li><h3>예약 Push와 실패 재처리</h3><p>Kafka 기반 예약 Push를 처리하고 발송 실패 건을 5분 주기로 재처리하도록 구성했습니다.</p></li>
-          <li><h3>대량 Push 장애 대응과 경로 분리</h3><p>장애 직후 한 번에 처리하는 메시지 수를 줄여 재발송 빈도를 낮췄습니다. 이후 기존 Push와 대량 알림의 메시지 전달·처리 경로를 분리했습니다.</p></li>
+          <li><h3>예약 푸시와 실패 재처리</h3><p>Kafka 기반 예약 푸시를 처리하고 발송 실패 건을 5분 주기로 재처리하도록 구성했습니다.</p></li>
+          <li><h3>대량 푸시 장애 대응과 경로 분리</h3><p>장애 직후 한 번에 처리하는 메시지 수를 줄여 재발송 빈도를 낮췄습니다. 이후 기존 푸시와 대량 알림의 메시지 전달·처리 경로를 분리했습니다.</p></li>
           <li><h3>DB 일괄 처리와 발송 로직 구분</h3><p>대량 알림의 여러 건 DB 조회·변경을 묶고, 즉시·예약 및 개인·단체 발송 로직을 역할별로 구분했습니다.</p></li>
           <li><h3>발송 테스트와 변경 내용 문서화</h3><p>약 5,000건 발송 테스트에서 처리시간과 다른 기능 영향을 확인하고 원인·변경 내용·검증 결과를 문서화했습니다.</p></li>
           <li><h3>개인정보 배치와 이관 필드 보완</h3><p>휴면·탈퇴 처리에 신규 플랫폼 회원 연계를 반영하고 개인정보 이관 SQL에 누락된 정기결제 요청 식별자를 추가했습니다.</p></li>
           <li><h3>운영 알림 개선</h3><p>Scouter에서 확인한 오류·응답 지연을 Slack으로 전달하도록 개선했습니다.</p></li>
         </ul>
         <figure class="case-diagram kafka-archify-diagram">
-          <figcaption>Kafka 대량 Push 처리 구조의 개선 전후</figcaption>
+          <figcaption>Kafka 대량 푸시 처리 구조의 개선 전후</figcaption>
+          <p class="diagram-scroll-hint">좌우로 스크롤해 구조도를 볼 수 있습니다.</p>
           <div class="kafka-archify-viewport">
             <iframe src="../../.archify/workflow-kafka-push-before-after-20261202-233712/kafka-push-before-after.html" title="Kafka 대량 Push 처리 구조의 개선 전후" loading="lazy"></iframe>
           </div>
@@ -73,7 +74,7 @@
       <section class="project-section" id="results" aria-labelledby="results-title">
         <div class="section-heading"><h2 id="results-title">결과</h2></div>
         <ul class="case-context-list">
-          <li>개선 후 약 5,000건 Push 발송 테스트에서 약 20초가 소요됐습니다.</li>
+          <li>개선 후 약 5,000건 푸시 발송 테스트에서 약 20초가 소요됐습니다.</li>
           <li>같은 테스트에서 Kafka 작업 재배정과 다른 기능 영향이 발생하지 않음을 확인했습니다.</li>
           <li>운영자가 채팅 응답 상태와 배치 실패·서비스 오류 알림을 확인할 수 있는 기능을 제공했습니다.</li>
           <li>플랫폼 전환에 맞춰 개인정보 처리 대상과 이관 필드를 보완했습니다.</li>

@@ -180,6 +180,7 @@ a.button.primary:hover { background: var(--accent); }
 .member-archify-viewport { overflow-x: auto; }
 .member-archify-diagram iframe { display: block; width: 100%; min-width: 1100px; height: 850px; border: 0; }
 .member-archify-diagram .text-link { display: inline-block; margin-top: .65rem; }
+.diagram-scroll-hint { display: none; margin: 0 0 .55rem; color: var(--muted); font-size: .8rem; }
 
 .case-metrics { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1rem; }
 .case-metrics > div { flex: 1 1 9rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: .75rem .9rem; }
@@ -248,6 +249,7 @@ a.button.primary:hover { background: var(--accent); }
   .case-diagram li + li::before { content: "↓" / ""; right: auto; left: .45rem; top: -.86rem; }
 }
 @media (max-width: 530px) {
+  .diagram-scroll-hint { display: block; }
   .hero-metrics dd { font-size: 1.13rem; }
   .project-cards { grid-template-columns: 1fr; }
   .neo4j-diagram li { padding: .5rem; }
