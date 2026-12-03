@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "웹 채팅과 브라우저 알림 전달 구조",
+    "output": ".archify/architecture-web-chat-notifications-20261203-095359/web-chat-notifications.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "sender", "type": "frontend", "label": "보내는 웹 채팅", "sublabel": "채팅 메시지 전송", "pos": [40, 130], "size": [170, 70] },
+    { "id": "serverA", "type": "backend", "label": "송신자 연결 서버", "sublabel": "채팅 이벤트 발행", "pos": [325, 130], "size": [170, 70] },
+    { "id": "redis", "type": "messagebus", "label": "Redis Pub/Sub", "sublabel": "서버 간 이벤트 전달", "pos": [610, 130], "size": [170, 70] },
+    { "id": "serverB", "type": "backend", "label": "수신자 연결 서버", "sublabel": "대기 요청·알림 연결 관리", "pos": [895, 130], "size": [180, 70] },
+    { "id": "receiver", "type": "frontend", "label": "받는 웹 채팅", "sublabel": "Long Polling 응답", "pos": [1190, 130], "size": [170, 70] },
+    { "id": "sse", "type": "backend", "label": "SSE 알림 연결", "sublabel": "브라우저 UUID·탭 ID", "pos": [895, 370], "size": [180, 70] },
+    { "id": "tab", "type": "frontend", "label": "최근 연결 탭", "sublabel": "브라우저 알림 수신", "pos": [1190, 370], "size": [170, 70] }
+  ],
+  "connections": [
+    { "from": "sender", "to": "serverA", "label": "메시지 전송", "variant": "emphasis" },
+    { "from": "serverA", "to": "redis", "label": "publish", "variant": "emphasis" },
+    { "from": "redis", "to": "serverB", "label": "subscribe", "variant": "emphasis" },
+    { "from": "serverB", "to": "receiver", "label": "대기 요청 완료", "variant": "emphasis" },
+    { "from": "serverB", "to": "sse", "label": "알림 연결 관리" },
+    { "from": "sse", "to": "tab", "label": "SSE 알림" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "웹 채팅", "items": ["Long Polling 요청은 메시지 도착 또는 시간 초과까지 대기", "정상 완료·시간 초과·재접속 시 남은 연결 정리"] },
+    { "dot": "emerald", "title": "브라우저 알림", "items": ["브라우저와 탭별로 SSE 연결 구분", "최근 연결 탭을 선택하고 heartbeat·종료 시 자원 정리"] }
+  ]
+}
