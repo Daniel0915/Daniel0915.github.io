@@ -106,7 +106,7 @@ for (const frame of document.querySelectorAll(".case-diagram iframe, .agent-arch
   const fitHeight = () => {
     const doc = frame.contentDocument;
     if (!doc?.body) return;
-    const height = `${Math.ceil(Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight)) + 2}px`;
+    const height = `${Math.ceil(Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight))}px`;
     if (frame.style.height !== height) frame.style.height = height;
   };
   frame.addEventListener("load", () => {
