@@ -61,14 +61,12 @@
           <li><h3>민감한 로그인 입력 보호</h3><p>비밀번호 등 로그인 입력을 공개키로 암호화해 전송하고 서버에서 RSA로 복호화했습니다. 이는 JWT 서명과 별개의 기능입니다.</p></li>
           <li><h3>회원 통합 전후의 호환 경로</h3><p>회원 전환 상태 조회·저장 API와 로그인 규칙을 함께 적용했습니다. 미통합 사용자는 기존 아이디로, 통합 완료 사용자는 이메일·SNS 계정으로 로그인하도록 서비스별 일정에 맞춰 단계적으로 연결했습니다.</p></li>
         </ul>
-        <figure class="case-diagram">
-          <figcaption>공통 인증 API에서 다루는 흐름</figcaption>
-          <ol>
-          <li><strong>서비스별 요청</strong><small>회원·로그인·본인인증</small></li>
-          <li><strong>공통 회원·인증 API</strong><small>상태·연결 이력 확인</small></li>
-          <li><strong>회원 데이터 연동</strong><small>MS SQL Server · MySQL</small></li>
-          <li><strong>토큰 발급 또는 갱신</strong><small>JWT · Redis Refresh Token</small></li>
-          </ol>
+        <figure class="case-diagram member-archify-diagram">
+          <figcaption>4개 서비스 회원·인증 공통화 구조</figcaption>
+          <div class="member-archify-viewport">
+            <iframe src="../../.archify/architecture-member-auth-20261203-100004/member-auth.html" title="회원·인증 공통화 구조도" loading="lazy"></iframe>
+          </div>
+          <a class="text-link" href="../../.archify/architecture-member-auth-20261203-100004/member-auth.html" target="_blank" rel="noopener">구조도 크게 보기 ↗</a>
         </figure>
       </section>
       <section class="project-section" id="results" aria-labelledby="results-title">

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "4개 서비스 회원·인증 공통화 구조",
+    "output": ".archify/architecture-member-auth-20261203-100004/member-auth.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "services", "type": "frontend", "label": "4개 서비스", "sublabel": "가입·로그인·회원 요청", "pos": [40, 250], "size": [180, 70] },
+    { "id": "api", "type": "backend", "label": "공통 회원·인증 API", "sublabel": "가입·로그인·재발급", "pos": [360, 250], "size": [190, 70] },
+    { "id": "policy", "type": "security", "label": "회원 상태·접근 규칙", "sublabel": "사이트·회원 유형 확인", "pos": [690, 250], "size": [190, 70] },
+    { "id": "mssql", "type": "database", "label": "MS SQL Server", "sublabel": "회원·임직원 정보", "pos": [1050, 90], "size": [190, 70] },
+    { "id": "mysql", "type": "database", "label": "MySQL", "sublabel": "SNS·동의·전환 상태", "pos": [1050, 290], "size": [190, 70] },
+    { "id": "externalAuth", "type": "external", "label": "외부 인증", "sublabel": "Google·Naver·Kakao / KMC", "pos": [360, 500], "size": [190, 70] },
+    { "id": "token", "type": "security", "label": "토큰 수명주기", "sublabel": "발급·검증·재발급·폐기", "pos": [690, 500], "size": [190, 70] },
+    { "id": "redis", "type": "database", "label": "Redis", "sublabel": "Refresh Token 상태", "pos": [1050, 500], "size": [190, 70] }
+  ],
+  "connections": [
+    { "from": "services", "to": "api", "label": "공통 요청", "variant": "emphasis" },
+    { "from": "api", "to": "policy", "label": "상태·규칙 확인", "variant": "security" },
+    { "from": "policy", "to": "mssql", "label": "회원 조회" },
+    { "from": "policy", "to": "mysql", "label": "연결·전환 조회" },
+    { "from": "externalAuth", "to": "api", "label": "소셜·본인인증" },
+    { "from": "api", "to": "token", "label": "로그인·갱신", "variant": "security" },
+    { "from": "token", "to": "redis", "label": "Refresh Token 교체·폐기", "variant": "security" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "전환 범위", "items": ["4개 서비스의 회원·인증 기능을 공통 API에 연결", "기존 아이디와 통합 후 이메일·SNS 로그인 경로를 단계적으로 운영"] },
+    { "dot": "cyan", "title": "결과", "items": ["로그인 유지시간 6시간 → 최소 2개월", "회원 통합 전환율 약 20% (2024.12.23~2025.01.13)"] }
+  ]
+}
